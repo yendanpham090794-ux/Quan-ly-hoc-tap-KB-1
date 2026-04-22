@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Kids Box 1 · Teacher Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─── */
+:root{
+  --ink:    #1a1f36;
+  --ink2:   #3d4466;
+  --muted:  #6b7694;
+  --muted2: #9ba3bf;
+  --line:   #e4e7f0;
+  --line2:  #f0f2f8;
+  --bg:     #f5f6fa;
+  --surf:   #ffffff;
+  --navy:   #1e3a5f;
+  --blue:   #2563eb;
+  --blue-l: #eff6ff;
+  --blue-m: #bfdbfe;
+  --teal:   #0d9488;
+  --teal-l: #f0fdfa;
+  --green:  #16a34a;
+  --green-l:#f0fdf4;
+  --amber:  #d97706;
+  --amber-l:#fffbeb;
+  --red:    #dc2626;
+  --red-l:  #fef2f2;
+  --purple: #7c3aed;
+  --purple-l:#f5f3ff;
+  --gold:   #b45309;
+  --r:14px; --r-sm:8px; --r-xs:5px;
+  --sh: 0 1px 2px rgba(0,0,0,.05),0 4px 20px rgba(0,0,0,.07);
+  --sh2:0 1px 2px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.5;}
+
+/* ─── TOPBAR ─── */
+.topbar{
+  height:54px;background:var(--navy);
+  display:flex;align-items:center;padding:0 18px;gap:12px;
+  position:sticky;top:0;z-index:300;
+  box-shadow:0 2px 12px rgba(0,0,0,.25);
+}
+.tb-brand{display:flex;align-items:center;gap:10px;color:white;text-decoration:none;}
+.tb-logo{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,#3b82f6,#8b5cf6);
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+}
+.tb-name{font-family:'DM Serif Display',serif;font-size:17px;letter-spacing:.3px;}
+.tb-sub{font-size:10.5px;opacity:.6;letter-spacing:.5px;text-transform:uppercase;}
+.tb-sep{width:1px;height:22px;background:rgba(255,255,255,.15);margin:0 4px;}
+.tb-tabs{display:flex;gap:2px;}
+.tb-tab{
+  padding:5px 13px;border-radius:6px;border:none;
+  font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:500;
+  color:rgba(255,255,255,.65);background:none;cursor:pointer;transition:all .15s;
+}
+.tb-tab:hover{color:white;background:rgba(255,255,255,.1);}
+.tb-tab.on{color:white;background:rgba(255,255,255,.18);}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.tb-stu-sel{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  border-radius:7px;padding:5px 10px;color:white;font-size:12.5px;font-weight:500;
+  font-family:'DM Sans',sans-serif;outline:none;cursor:pointer;
+}
+.tb-stu-sel option{background:#1e3a5f;color:white;}
+.btn{
+  padding:6px 14px;border-radius:7px;border:none;
+  font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:600;
+  cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.btn-blue{background:#2563eb;color:white;}
+.btn-blue:hover{background:#1d4ed8;}
+.btn-green{background:#16a34a;color:white;}
+.btn-green:hover{background:#15803d;}
+.btn-amber{background:#d97706;color:white;}
+.btn-amber:hover{background:#b45309;}
+.btn-ghost{background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.2);}
+.btn-ghost:hover{background:rgba(255,255,255,.2);}
+.btn-sm{padding:4px 10px;font-size:12px;}
+.btn-outline{background:white;color:var(--ink2);border:1.5px solid var(--line);}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue);}
+
+/* ─── LAYOUT ─── */
+.app{display:flex;height:calc(100vh - 54px);}
+
+/* ─── SIDEBAR ─── */
+.sidebar{
+  width:240px;flex-shrink:0;background:var(--surf);
+  border-right:1px solid var(--line);overflow-y:auto;
+  padding:10px 6px 20px;
+}
+.sb-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted2);padding:10px 10px 4px;}
+.sb-unit{border-radius:var(--r-sm);margin-bottom:1px;overflow:hidden;}
+.sb-unit-h{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;
+  transition:background .12s;font-size:12.5px;font-weight:600;
+}
+.sb-unit-h:hover{background:var(--bg);}
+.sb-unit-h.open{background:var(--blue-l);color:var(--blue);}
+.sb-uico{width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.sb-caret{margin-left:auto;font-size:9px;opacity:.5;}
+.sb-children{display:none;padding:2px 0 4px 30px;}
+.sb-children.open{display:block;}
+.sb-item{
+  padding:5px 8px;border-radius:5px;font-size:12px;font-weight:500;
+  color:var(--muted);cursor:pointer;transition:all .12s;
+  display:flex;align-items:center;gap:7px;
+}
+.sb-item:hover{color:var(--ink);background:var(--bg);}
+.sb-item.on{color:var(--blue);background:var(--blue-l);font-weight:600;}
+.sb-pill{font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:.3px;}
+.p-B{background:#dbeafe;color:#1d4ed8;}
+.p-E{background:#d1fae5;color:#065f46;}
+.p-S{background:#ede9fe;color:#5b21b6;}
+.p-T{background:#fef3c7;color:#92400e;}
+.p-R{background:#fee2e2;color:#991b1b;}
+.sb-divider{height:1px;background:var(--line);margin:8px 6px;}
+.sb-special{
+  padding:7px 10px;border-radius:6px;font-size:12px;font-weight:600;
+  cursor:pointer;margin-bottom:1px;display:flex;align-items:center;gap:7px;
+  transition:all .12s;
+}
+.sb-special:hover{opacity:.85;}
+.sb-special.on{filter:brightness(.92);}
+
+/* ─── MAIN ─── */
+.main{flex:1;overflow-y:auto;padding:20px;}
+.view{display:none;}
+.view.on{display:block;}
+
+/* ─── PAGE HEADERS ─── */
+.page-title{
+  font-family:'DM Serif Display',serif;font-size:22px;color:var(--navy);
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;
+}
+.page-badge{
+  font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.6px;padding:3px 10px;border-radius:20px;
+}
+
+/* ─── CARD ─── */
+.card{background:var(--surf);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;margin-bottom:14px;}
+.card-head{padding:14px 18px;border-bottom:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.card-title{font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:8px;}
+.card-body{padding:16px 18px;}
+
+/* ─── OBJECTIVE TABLE ─── */
+.obj-table{width:100%;border-collapse:collapse;}
+.obj-table th{
+  background:var(--navy);color:white;padding:8px 12px;
+  font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;
+  text-align:center;
+}
+.obj-table th:first-child{text-align:left;width:90px;}
+.obj-table th:nth-child(2){text-align:left;min-width:200px;}
+.obj-table td{
+  padding:7px 10px;border:1px solid var(--line);
+  font-size:12.5px;vertical-align:middle;
+}
+.obj-table tr:hover td{background:#fafbff;}
+.sk-tag{
+  font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;
+  white-space:nowrap;display:inline-block;
+}
+.obj-target-text{font-size:12px;color:var(--ink2);line-height:1.45;}
+.score-cell{text-align:center;vertical-align:middle;}
+.score-dot{
+  width:28px;height:28px;border-radius:7px;border:2px solid var(--line);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;cursor:pointer;transition:all .12s;
+  background:white;color:var(--muted2);margin:1px;
+}
+.score-dot:hover{border-color:var(--blue);transform:scale(1.1);}
+.score-dot.d3{background:#16a34a;border-color:#16a34a;color:white;}
+.score-dot.d2{background:#2563eb;border-color:#2563eb;color:white;}
+.score-dot.d1{background:#d97706;border-color:#d97706;color:white;}
+.score-dot.d0{background:#dc2626;border-color:#dc2626;color:white;}
+.avg-cell{
+  text-align:center;font-size:13px;font-weight:800;padding:6px 10px;
+}
+.pct-bar-wrap{background:var(--line);border-radius:20px;height:6px;margin-top:3px;width:80%;;margin-inline:auto;}
+.pct-bar{height:6px;border-radius:20px;transition:width .4s;}
+.grade-chip{
+  font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;
+  white-space:nowrap;display:inline-block;
+}
+
+/* ─── DIFF SECTION ─── */
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 18px;}
+.diff-block{border-radius:var(--r-sm);padding:13px;}
+.diff-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.diff-li{font-size:12.5px;line-height:1.6;padding-left:14px;position:relative;color:var(--ink2);}
+.diff-li::before{content:"›";position:absolute;left:0;font-weight:700;}
+
+/* ─── STUDENT LIST EDIT ─── */
+.stu-grid-edit{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.stu-edit-card{
+  border:1.5px solid var(--line);border-radius:var(--r-sm);padding:14px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  transition:border .15s;position:relative;
+}
+.stu-edit-card:hover{border-color:var(--blue);}
+.stu-photo-wrap{
+  width:72px;height:72px;border-radius:50%;overflow:hidden;
+  border:3px solid var(--line);cursor:pointer;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--bg);transition:border .15s;flex-shrink:0;
+}
+.stu-photo-wrap:hover{border-color:var(--blue);}
+.stu-photo-wrap img{width:100%;height:100%;object-fit:cover;}
+.stu-photo-placeholder{font-size:28px;font-weight:800;color:white;}
+.stu-photo-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,.4);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .15s;border-radius:50%;font-size:18px;
+}
+.stu-photo-wrap:hover .stu-photo-overlay{opacity:1;}
+.stu-field{
+  width:100%;border:1.5px solid var(--line);border-radius:var(--r-xs);
+  padding:6px 10px;font-family:'DM Sans',sans-serif;font-size:13px;
+  outline:none;transition:border .15s;text-align:center;font-weight:600;
+}
+.stu-field:focus{border-color:var(--blue);}
+.stu-del{
+  position:absolute;top:6px;right:6px;width:22px;height:22px;
+  border-radius:50%;background:var(--red-l);color:var(--red);border:none;
+  cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .15s;
+}
+.stu-edit-card:hover .stu-del{opacity:1;}
+.add-stu-card{
+  border:2px dashed var(--line);border-radius:var(--r-sm);padding:20px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;cursor:pointer;color:var(--muted);font-weight:600;
+  transition:all .15s;min-height:160px;
+}
+.add-stu-card:hover{border-color:var(--blue);color:var(--blue);}
+
+/* ─── TEST SECTION ─── */
+.test-table{width:100%;border-collapse:collapse;}
+.test-table th{
+  background:var(--bg);padding:9px 12px;
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--muted);border-bottom:2px solid var(--line);text-align:left;
+}
+.test-table td{padding:9px 12px;border-bottom:1px solid var(--line2);vertical-align:middle;}
+.test-table tr:hover td{background:#fafbff;}
+.sc-inp{
+  width:62px;text-align:center;border:2px solid var(--line);
+  border-radius:6px;padding:5px;font-size:14px;font-weight:800;
+  font-family:'DM Sans',sans-serif;outline:none;transition:all .15s;
+}
+.sc-inp:focus{border-color:var(--blue);}
+.sc-inp.ex{border-color:#16a34a;color:#16a34a;background:#f0fdf4;}
+.sc-inp.good{border-color:#2563eb;color:#2563eb;background:#eff6ff;}
+.sc-inp.ok{border-color:#d97706;color:#d97706;background:#fffbeb;}
+.sc-inp.low{border-color:#dc2626;color:#dc2626;background:#fef2f2;}
+
+/* ─── OVERVIEW ─── */
+.ov-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px;}
+.ov-stat{background:var(--surf);border-radius:var(--r);box-shadow:var(--sh2);padding:14px 16px;}
+.ov-stat-val{font-family:'DM Serif Display',serif;font-size:30px;color:var(--navy);}
+.ov-stat-lbl{font-size:11.5px;color:var(--muted);margin-top:2px;}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.ov-card{background:var(--surf);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;}
+.ov-card-head{padding:12px 16px;border-bottom:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between;}
+.ov-card-body{padding:12px 16px;}
+.sk-bar-row{display:flex;align-items:center;gap:9px;margin-bottom:7px;}
+.sk-bar-label{font-size:11.5px;font-weight:600;width:76px;flex-shrink:0;}
+.sk-bar-bg{flex:1;background:var(--line);border-radius:20px;height:7px;}
+.sk-bar-fill{height:7px;border-radius:20px;transition:width .5s;}
+.sk-bar-val{font-size:12px;font-weight:800;min-width:28px;text-align:right;}
+
+/* ─── ══════════════════════════════════ ───
+        REPORT STYLES  (academic / printable)
+   ─── ══════════════════════════════════ ─── */
+.rpt-outer{max-width:860px;margin:0 auto;}
+.rpt-ctrl{
+  background:var(--surf);border-radius:var(--r);box-shadow:var(--sh);
+  padding:16px 18px;margin-bottom:16px;
+  display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;
+}
+.fg{display:flex;flex-direction:column;gap:4px;}
+.fg label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);}
+.fg input,.fg select{
+  border:1.5px solid var(--line);border-radius:6px;padding:6px 11px;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;outline:none;
+  transition:border .15s;background:white;color:var(--ink);
+}
+.fg input:focus,.fg select:focus{border-color:var(--blue);}
+
+/* Report document */
+.rpt-doc{
+  background:white;border-radius:var(--r);box-shadow:0 0 0 1px var(--line),0 8px 40px rgba(0,0,0,.1);
+  overflow:hidden;
+}
+
+/* Header band */
+.rpt-header-band{
+  background:var(--navy);padding:0;display:flex;
+  min-height:120px;
+}
+.rpt-header-accent{width:8px;background:linear-gradient(180deg,#60a5fa,#818cf8,#a78bfa);flex-shrink:0;}
+.rpt-header-content{flex:1;padding:22px 28px;display:flex;gap:20px;align-items:flex-start;}
+.rpt-photo-wrap{
+  width:80px;height:80px;border-radius:12px;overflow:hidden;
+  border:2px solid rgba(255,255,255,.25);flex-shrink:0;
+  background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;
+}
+.rpt-photo-wrap img{width:100%;height:100%;object-fit:cover;}
+.rpt-photo-init{font-size:26px;font-weight:800;color:white;letter-spacing:-1px;}
+.rpt-header-info{flex:1;}
+.rpt-doc-title{font-family:'DM Serif Display',serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:3px;}
+.rpt-stu-name{font-family:'DM Serif Display',serif;font-size:26px;color:white;line-height:1.1;margin-bottom:6px;}
+.rpt-meta-row{font-size:11.5px;color:rgba(255,255,255,.65);margin-bottom:2px;}
+.rpt-scores-right{text-align:right;flex-shrink:0;}
+.rpt-main-score{font-family:'DM Serif Display',serif;font-size:52px;color:white;line-height:1;}
+.rpt-score-denom{font-size:16px;color:rgba(255,255,255,.5);}
+.rpt-score-label{font-size:10.5px;color:rgba(255,255,255,.55);letter-spacing:.5px;text-transform:uppercase;margin-top:2px;}
+.rpt-grade-badge{
+  display:inline-block;margin-top:5px;padding:3px 12px;border-radius:20px;
+  font-size:12px;font-weight:700;letter-spacing:.3px;
+}
+
+/* Section */
+.rpt-section{padding:18px 28px;border-bottom:1px solid var(--line2);}
+.rpt-section:last-child{border-bottom:none;}
+.rpt-sec-title{
+  font-family:'DM Serif Display',serif;font-size:13px;
+  color:var(--navy);letter-spacing:.5px;margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;padding-bottom:7px;
+  border-bottom:1.5px solid var(--line);
+}
+.rpt-sec-title::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--blue);display:inline-block;}
+
+/* Skill bars in report */
+.rpt-skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px;}
+.rpt-sk-row{display:flex;align-items:center;gap:10px;}
+.rpt-sk-name{font-size:12px;font-weight:600;width:90px;flex-shrink:0;color:var(--ink2);}
+.rpt-sk-bar-bg{flex:1;background:var(--line2);border-radius:20px;height:8px;}
+.rpt-sk-bar{height:8px;border-radius:20px;}
+.rpt-sk-val{font-size:13px;font-weight:800;min-width:30px;text-align:right;}
+
+/* Objective detail table in report */
+.rpt-obj-table{width:100%;border-collapse:collapse;font-size:12px;}
+.rpt-obj-table th{
+  background:#f8f9fc;padding:7px 10px;
+  font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  color:var(--muted);border:1px solid var(--line);text-align:center;
+}
+.rpt-obj-table th:first-child{text-align:left;width:80px;}
+.rpt-obj-table th:nth-child(2){text-align:left;}
+.rpt-obj-table td{padding:6px 10px;border:1px solid var(--line);vertical-align:middle;}
+.rpt-obj-table td:first-child{font-size:10.5px;font-weight:700;}
+.rpt-level-dot{
+  width:22px;height:22px;border-radius:5px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;margin:1px;
+}
+
+/* Test result in report */
+.rpt-test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.rpt-test-item{
+  border:1.5px solid var(--line);border-radius:var(--r-sm);padding:12px;
+  text-align:center;
+}
+.rpt-test-name{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.rpt-test-units{font-size:10.5px;color:var(--muted2);margin-bottom:8px;}
+.rpt-test-score{font-family:'DM Serif Display',serif;font-size:28px;}
+.rpt-test-grade{font-size:10.5px;font-weight:700;margin-top:4px;}
+
+/* Comment area */
+.rpt-comment{
+  background:#fafbff;border-radius:var(--r-sm);padding:14px 16px;
+  font-size:13px;line-height:1.85;color:var(--ink2);
+  border-left:3px solid var(--blue);min-height:70px;
+  font-style:italic;
+}
+.rpt-comment[contenteditable]{outline:none;font-style:normal;}
+.rpt-comment[contenteditable]:focus{border-left-color:var(--purple);}
+.rpt-comment-hint{font-size:11px;color:var(--muted2);margin-top:5px;}
+
+/* Footer */
+.rpt-footer{
+  background:#f8f9fc;padding:16px 28px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--line);
+}
+.rpt-sign{text-align:center;}
+.rpt-sign-line{border-top:1px solid var(--ink2);width:130px;margin:30px auto 5px;}
+.rpt-sign-label{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+.rpt-sign-name{font-size:11.5px;color:var(--muted);}
+.rpt-footer-center{text-align:center;font-size:11px;color:var(--muted2);}
+
+/* Modal */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;
+  display:none;align-items:center;justify-content:center;
+}
+.modal-backdrop.open{display:flex;}
+.modal{
+  background:white;border-radius:var(--r);box-shadow:0 20px 60px rgba(0,0,0,.3);
+  width:520px;max-height:85vh;overflow-y:auto;
+}
+.modal-head{
+  padding:16px 20px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.modal-title{font-size:15px;font-weight:700;}
+.modal-close{
+  width:28px;height:28px;border-radius:6px;border:none;background:var(--bg);
+  cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;
+}
+.modal-body{padding:20px;}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:18px;right:18px;
+  background:#1a1f36;color:white;padding:9px 16px;
+  border-radius:9px;font-size:13px;font-weight:600;
+  transform:translateY(60px);opacity:0;transition:all .25s;z-index:9999;
+  display:flex;align-items:center;gap:7px;
+}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* Print */
+@media print{
+  .topbar,.sidebar,.rpt-ctrl,.tb-tabs{display:none!important;}
+  .app{height:auto;}
+  .main{padding:0!important;}
+  .view{display:none!important;}
+  #view-report{display:block!important;}
+  .rpt-doc{box-shadow:none!important;border-radius:0!important;}
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px;}
+</style>
+</head>
+<body>
+
+<!-- ═══ TOPBAR ═══ -->
+<div class="topbar">
+  <div class="tb-brand">
+    <div class="tb-logo">📚</div>
+    <div>
+      <div class="tb-name">Kids Box 1</div>
+      <div class="tb-sub">Teacher Portal</div>
+    </div>
+  </div>
+  <div class="tb-sep"></div>
+  <div class="tb-tabs">
+    <button class="tb-tab on" onclick="switchTab('lesson',this)">📝 Đánh giá</button>
+    <button class="tb-tab" onclick="switchTab('test',this)">📋 Kiểm tra</button>
+    <button class="tb-tab" onclick="switchTab('overview',this)">📊 Tổng quan</button>
+    <button class="tb-tab" onclick="switchTab('report',this)">📄 Report</button>
+    <button class="tb-tab" onclick="switchTab('students',this)">👨‍🎓 Học sinh</button>
+  </div>
+  <div class="tb-right">
+    <select class="tb-stu-sel" id="global-stu" onchange="onGlobalStu()"></select>
+    <button class="btn btn-green btn-sm" onclick="saveAll()">💾 Lưu</button>
+    <button class="btn btn-ghost btn-sm" onclick="switchTab('report',document.querySelectorAll('.tb-tab')[3])">📄 Report</button>
+  </div>
+</div>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar"></div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="view on" id="view-lesson"><div id="lesson-content"></div></div>
+    <div class="view" id="view-test"><div id="test-content"></div></div>
+    <div class="view" id="view-overview"><div id="overview-content"></div></div>
+    <div class="view" id="view-report"><div id="report-content"></div></div>
+    <div class="view" id="view-students"><div id="students-content"></div></div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" id="modal-box">
+    <div class="modal-head">
+      <div class="modal-title" id="modal-title">Modal</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  CURRICULUM DATA
+// ═══════════════════════════════════════════════════════════
+
+// Skill colors
+const SK_COLORS = {
+  Vocabulary:  {bg:'#dbeafe',tc:'#1d4ed8'},
+  Grammar:     {bg:'#d1fae5',tc:'#065f46'},
+  Listening:   {bg:'#ede9fe',tc:'#5b21b6'},
+  Reading:     {bg:'#fce7f3',tc:'#9d174d'},
+  Writing:     {bg:'#fee2e2',tc:'#991b1b'},
+  Speaking:    {bg:'#fef3c7',tc:'#92400e'},
+  Pronunciation:{bg:'#f0fdfa',tc:'#134e4a'},
+  Phonics:     {bg:'#fdf4ff',tc:'#701a75'},
+};
+
+// Each lesson has learning objectives: [{skill, target}]
+const UNITS = [
+  {id:1,name:"Hello!",emoji:"🌟",color:"#2563eb",light:"#eff6ff",
+   lessons:[
+    {n:1,type:"B",day:"1st",page:"p.4-5",
+     objectives:[
+      {skill:"Vocabulary", target:"Nhận biết và gọi đúng tên 9 nhân vật: Mr Star, Mrs Star, Stella, Simon, Suzy, Maskman, Marie, Monty, Meera"},
+      {skill:"Vocabulary", target:"Đếm và đọc đúng số từ 1–10"},
+      {skill:"Speaking",   target:"Chào hỏi: Hello / Goodbye tự nhiên"},
+      {skill:"Listening",  target:"Nghe và trỏ đúng nhân vật theo tên gọi"},
+     ],
+     diff_fast:["Viết câu mô tả nhân vật yêu thích","Tự đặt câu hỏi What's your name? với bạn cùng lớp","Đặt custom verse: My name's ___, I'm ___."],
+     diff_slow:["Chỉ cần nhận biết 4-5 nhân vật cốt lõi","Nghe và trỏ theo hình (Listen and point)","Luyện đếm 1–5 trước, sau mở rộng đến 10"],
+    },
+    {n:2,type:"E",day:"2nd",page:"p.6-7",
+     objectives:[
+      {skill:"Vocabulary", target:"Nhận biết và đọc đúng 7 màu: blue, green, pink, purple, red, orange, yellow"},
+      {skill:"Grammar",    target:"Dùng đúng cấu trúc: How old are you? I'm (five)."},
+      {skill:"Speaking",   target:"Hỏi và trả lời về tuổi tác tự nhiên"},
+      {skill:"Listening",  target:"Nghe và khoanh đúng màu sắc được nhắc đến"},
+     ],
+     diff_fast:["Mô tả tranh với nhiều màu sắc","Tự vẽ cầu vồng và viết tên màu bằng tiếng Anh"],
+     diff_slow:["Ghép thẻ màu với từ vựng","Học 3-4 màu trước, không cần học hết một lúc"],
+    },
+    {n:3,type:"S",day:"4th",page:"p.8-9",
+     objectives:[
+      {skill:"Phonics",      target:"Phát âm đúng âm đầu 'r' như trong từ 'red'"},
+      {skill:"Reading",      target:"Đọc hiểu nội dung story Unit 1 với tranh minh hoạ"},
+      {skill:"Speaking",     target:"Kể lại nội dung story theo tranh gợi ý"},
+      {skill:"Pronunciation",target:"Phân biệt âm 'r' với các âm khác"},
+     ],
+     diff_fast:["Đọc story và trả lời câu hỏi mở","Viết lại câu chuyện bằng ngôn ngữ của mình"],
+     diff_slow:["Nghe và lặp lại story","Tô màu và gắn nhãn nhân vật trong story"],
+    },
+   ]
+  },
+  {id:2,name:"My school",emoji:"🏫",color:"#0d9488",light:"#f0fdfa",
+   lessons:[
+    {n:1,type:"B",day:"6th",page:"p.10-11",hw:"Student Diary",
+     objectives:[
+      {skill:"Vocabulary", target:"Nhận biết và đọc đúng 6 đồ dùng: chair, table, book, eraser, pencil, pen"},
+      {skill:"Vocabulary", target:"Giới thiệu nhân vật mới: Alex, Lenny"},
+      {skill:"Grammar",    target:"Dùng 'It's (blue)' để mô tả màu đồ vật"},
+      {skill:"Listening",  target:"Nghe và trỏ đúng đồ vật học tập theo mô tả"},
+     ],
+     diff_fast:["Viết câu mô tả 3-4 đồ vật với màu sắc","Đặt câu hỏi về màu: What colour is your pen?"],
+     diff_slow:["Trỏ và nói tên đồ vật","Ghép từ với hình ảnh đồ dùng học tập"],
+    },
+    {n:2,type:"E",day:"7th",page:"p.12-13",hw:"Student Diary",
+     objectives:[
+      {skill:"Grammar",   target:"Dùng đúng: Who's that? That's (Lenny)."},
+      {skill:"Grammar",   target:"Hỏi và trả lời: How old is he/she? He's/She's (seven)."},
+      {skill:"Grammar",   target:"Hỏi thăm sức khoẻ: How are you? I'm fine, thank you."},
+      {skill:"Speaking",  target:"Thực hiện hội thoại tự nhiên với 3 cấu trúc trên"},
+     ],
+     diff_fast:["Roleplay giới thiệu bạn bè với đầy đủ thông tin","Viết đoạn mô tả nhân vật dùng cả 3 cấu trúc"],
+     diff_slow:["Thực hành từng đối thoại ngắn 2 lượt","Dùng flashcard nhân vật để hỗ trợ hội thoại"],
+    },
+    {n:3,type:"S",day:"9th",page:"p.14-15",hw:"Student Diary",
+     objectives:[
+      {skill:"Phonics",      target:"Phân biệt và phát âm đúng âm đầu 'p' (pen) và 'b' (bag)"},
+      {skill:"Reading",      target:"Đọc hiểu story Unit 2 và trả lời câu hỏi đơn giản"},
+      {skill:"Pronunciation",target:"Đọc đúng các từ có âm 'p' và 'b' ở đầu từ"},
+     ],
+     diff_fast:["Tìm thêm 3-4 từ bắt đầu bằng 'p' và 'b'","Tự viết câu story mới dùng nhân vật quen"],
+     diff_slow:["Nghe và phân biệt 2 âm 'p' và 'b'","Viết chữ cái đầu cho hình ảnh minh hoạ"],
+    },
+   ]
+  },
+  {id:3,name:"Favourite toys",emoji:"🎮",color:"#7c3aed",light:"#f5f3ff",
+   lessons:[
+    {n:1,type:"B",day:"13th",page:"p.18-19",hw:"Student Diary",
+     objectives:[
+      {skill:"Vocabulary", target:"Nhận biết 7 đồ chơi: ball, bike, car, computer, doll, drum, train"},
+      {skill:"Vocabulary", target:"Bổ sung 4 màu mới: black, brown, grey, white"},
+      {skill:"Grammar",    target:"Dùng 'What's this? It's a (car).' để hỏi và trả lời"},
+      {skill:"Speaking",   target:"Giới thiệu đồ chơi yêu thích bằng câu đơn"},
+     ],
+     diff_fast:["Mô tả đồ chơi với màu sắc: It's a small brown bear","Vẽ và viết mô tả đồ chơi yêu thích"],
+     diff_slow:["Trỏ và nói tên đồ chơi","Ghép thẻ từ với hình ảnh đồ chơi"],
+    },
+    {n:2,type:"E",day:"14th",page:"p.20-21",hw:"Student Diary",
+     objectives:[
+      {skill:"Grammar",   target:"Dùng giới từ chỉ vị trí: in, on, under, next to trong câu"},
+      {skill:"Grammar",   target:"Hỏi và trả lời: Where's your (ball)? It's (under) the (table)."},
+      {skill:"Grammar",   target:"Xác nhận vị trí: Is (the ball on the chair)? Yes/No."},
+      {skill:"Listening", target:"Nghe và khoanh đúng vị trí của đồ vật"},
+     ],
+     diff_fast:["Mô tả vị trí nhiều đồ vật trong tranh","Đặt câu đố về vị trí cho bạn cùng nhóm"],
+     diff_slow:["Dùng đồ vật thật để luyện 2 giới từ in/on trước","Chỉ tay vào vị trí khi nghe"],
+    },
+    {n:3,type:"S",day:"16th",page:"p.22-23",hw:"Student Diary",
+     objectives:[
+      {skill:"Phonics",      target:"Phân biệt và phát âm đúng âm đầu 't' (toy) và 'd' (doll)"},
+      {skill:"Reading",      target:"Đọc hiểu story Unit 3 theo tranh"},
+      {skill:"Pronunciation",target:"Đọc đúng và rõ ràng các từ có âm 't' và 'd' đầu từ"},
+     ],
+     diff_fast:["Sáng tác câu chuyện nhỏ về đồ chơi","Tìm và viết thêm từ có âm 't' và 'd'"],
+     diff_slow:["Nghe và chỉ ra âm 't' hoặc 'd' trong từ","Viết chữ cái đầu: t hay d cho từng hình"],
+    },
+   ]
+  },
+  {id:4,name:"My family",emoji:"👨‍👩‍👧",color:"#dc2626",light:"#fef2f2",
+   lessons:[
+    {n:1,type:"B",day:"18th",page:"p.24-25",hw:"Student Diary",
+     objectives:[
+      {skill:"Vocabulary", target:"Nhận biết và đọc đúng 6 từ gia đình: brother, sister, father, mother, grandfather, grandmother"},
+      {skill:"Grammar",    target:"Giới thiệu thành viên: Who's this? This is my (father)."},
+      {skill:"Speaking",   target:"Giới thiệu 2-3 thành viên trong gia đình bằng tiếng Anh"},
+      {skill:"Listening",  target:"Nghe và trỏ đúng thành viên gia đình trong tranh"},
+     ],
+     diff_fast:["Vẽ cây gia đình và giới thiệu từng người","Đặt câu hỏi và trả lời về gia đình của bạn"],
+     diff_slow:["Trỏ và nói tên thành viên qua hình ảnh","Học bố/mẹ/anh/chị trước, sau thêm ông/bà"],
+    },
+    {n:2,type:"E",day:"19th",page:"p.26-27",hw:"Student Diary",
+     objectives:[
+      {skill:"Vocabulary", target:"Học và dùng được 5 tính từ cảm xúc: beautiful, happy, sad, old, young"},
+      {skill:"Grammar",    target:"Mô tả đặc điểm: She's/He's (happy). We're (young)."},
+      {skill:"Speaking",   target:"Mô tả thành viên gia đình dùng ít nhất 2 tính từ"},
+      {skill:"Writing",    target:"Viết được 2-3 câu mô tả thành viên gia đình"},
+     ],
+     diff_fast:["Viết đoạn mô tả 4-5 câu về gia đình","Đặt câu đố: She's old. She's kind. Who is she?"],
+     diff_slow:["Ghép tính từ với biểu cảm khuôn mặt","Trỏ và nói: He's happy / She's sad"],
+    },
+    {n:3,type:"S",day:"21st",page:"p.28",hw:"Student Diary",
+     objectives:[
+      {skill:"Phonics",      target:"Nhận biết và phát âm đúng nguyên âm ngắn 'a' như trong 'hat'"},
+      {skill:"Reading",      target:"Đọc hiểu story Unit 4 và kể lại bằng lời đơn giản"},
+      {skill:"Pronunciation",target:"Phát âm chuẩn các từ có nguyên âm ngắn 'a'"},
+     ],
+     diff_fast:["Tìm thêm 5 từ có âm ngắn 'a'","Kể lại story và thêm chi tiết sáng tạo"],
+     diff_slow:["Nhận biết âm 'a' trong từ quen thuộc","Tô màu hình ảnh có âm 'a' khi nghe"],
+    },
+   ]
+  },
+  {id:5,name:"Our pets",emoji:"🐾",color:"#16a34a",light:"#f0fdf4",
+   lessons:[
+    {n:1,type:"B",day:"25th",page:"p.34-35",hw:"Student Diary",
+     objectives:[
+      {skill:"Vocabulary", target:"Nhận biết và đọc đúng 6 con vật nuôi: bird, cat, dog, fish, horse, mouse"},
+      {skill:"Grammar",    target:"Dùng 'They're (black)' để mô tả màu sắc tập thể"},
+      {skill:"Listening",  target:"Nghe và trỏ đúng con vật khi được mô tả"},
+      {skill:"Speaking",   target:"Mô tả con vật bằng câu đơn với màu sắc"},
+     ],
+     diff_fast:["Mô tả chi tiết con vật yêu thích (size, colour, character)","Viết câu so sánh 2 con vật"],
+     diff_slow:["Trỏ và nói tên con vật qua hình ảnh","Dùng flashcard để ghép từ và ảnh"],
+    },
+    {n:2,type:"E",day:"26th",page:"p.36-37",hw:"Student Diary",
+     objectives:[
+      {skill:"Vocabulary", target:"Học và dùng được 6 tính từ mô tả: dirty, clean, small, long, big, short"},
+      {skill:"Grammar",    target:"Dùng đúng: It's (clean). They're (dirty)."},
+      {skill:"Grammar",    target:"Mô tả cụ thể hơn: It's a (clean cat)."},
+      {skill:"Speaking",   target:"Đặt câu đố về con vật dùng tính từ mô tả"},
+     ],
+     diff_fast:["Mô tả ngoại hình chi tiết của con vật","Đặt câu đố: It's big and grey. It has a long nose..."],
+     diff_slow:["Luyện 2 cặp trái nghĩa: big/small, clean/dirty","Ghép flashcard tính từ với con vật"],
+    },
+    {n:3,type:"S",day:"28th",page:"p.38-39",
+     objectives:[
+      {skill:"Phonics",      target:"Nhận biết và phát âm đúng nguyên âm ngắn 'e' như trong 'hen'"},
+      {skill:"Reading",      target:"Đọc hiểu story Unit 5 với tranh minh hoạ"},
+      {skill:"Pronunciation",target:"Phát âm chuẩn các từ có nguyên âm ngắn 'e'"},
+     ],
+     diff_fast:["Sáng tác câu về con vật dùng âm 'e'","Tìm thêm từ có nguyên âm ngắn 'e'"],
+     diff_slow:["Nhận biết âm 'e' trong từ đơn giản","Vẽ và viết tên con vật yêu thích"],
+    },
+   ]
+  },
+  {id:6,name:"My face",emoji:"😊",color:"#d97706",light:"#fffbeb",
+   lessons:[
+    {n:1,type:"B",day:"30th",page:"p.40-41",hw:"Student Diary",
+     objectives:[
+      {skill:"Vocabulary", target:"Nhận biết và đọc đúng 11 từ bộ phận cơ thể/khuôn mặt: ears, eyes, face, hair, head, knees, mouth, nose, shoulders, toes, tooth/teeth"},
+      {skill:"Listening",  target:"Nghe và chỉ đúng bộ phận cơ thể theo lệnh"},
+      {skill:"Speaking",   target:"Gọi tên đúng và chỉ vào các bộ phận khi được hỏi"},
+     ],
+     diff_fast:["Mô tả ngoại hình người bằng 4-5 câu","Vẽ cơ thể người và viết nhãn đầy đủ"],
+     diff_slow:["Học nhóm 4-5 từ trước (face, eyes, nose, mouth, ears)","Chỉ vào cơ thể mình khi nghe tên"],
+    },
+    {n:2,type:"E",day:"31st",page:"p.42-43",hw:"Student Diary",
+     objectives:[
+      {skill:"Grammar",   target:"Dùng have got để hỏi: Have you got (a small mouth)?"},
+      {skill:"Grammar",   target:"Dùng have got để trả lời: I've got (pink hair). / I haven't got..."},
+      {skill:"Speaking",  target:"Mô tả ngoại hình người dùng cấu trúc have got"},
+      {skill:"Writing",   target:"Viết 2-3 câu mô tả ngoại hình bản thân"},
+     ],
+     diff_fast:["Mô tả ngoại hình bạn bè dùng have got đầy đủ","Đặt câu hỏi và trả lời theo cặp"],
+     diff_slow:["Thực hành câu khẳng định I've got trước","Điền vào chỗ trống có gợi ý hình ảnh"],
+    },
+    {n:3,type:"S",day:"33rd",page:"p.44-45",hw:"Student Diary",
+     objectives:[
+      {skill:"Phonics",      target:"Phân biệt và phát âm đúng phụ âm 't' (tooth) và 'th' (three)"},
+      {skill:"Reading",      target:"Đọc hiểu story Unit 6 và trả lời câu hỏi"},
+      {skill:"Pronunciation",target:"Đọc đúng các từ có âm 'th' (không phải 't')"},
+     ],
+     diff_fast:["Phân biệt và thực hành 't' vs 'th' qua tongue twister","Kể story và thêm chi tiết sáng tạo"],
+     diff_slow:["Nghe và nhận biết sự khác biệt 2 âm","Luyện đọc chậm từng từ có 'th'"],
+    },
+   ]
+  },
+  {id:7,name:"Wild animals",emoji:"🦁",color:"#ea580c",light:"#fff7ed",
+   lessons:[
+    {n:1,type:"B",day:"37th",page:"p.48-49",hw:"Student Diary",
+     objectives:[
+      {skill:"Vocabulary", target:"Nhận biết và đọc đúng 8 động vật hoang dã: bear, crocodile, elephant, giraffe, hippo, monkey, snake, tiger"},
+      {skill:"Listening",  target:"Nghe và trỏ đúng động vật theo mô tả"},
+      {skill:"Speaking",   target:"Gọi tên và mô tả ngắn gọn 3-4 động vật"},
+     ],
+     diff_fast:["Phân loại động vật theo kích thước/môi trường sống","Viết câu mô tả đặc điểm nổi bật từng con"],
+     diff_slow:["Nhận biết 5-6 động vật trước qua hình ảnh","Học phát âm từng từ theo nhóm nhỏ"],
+    },
+    {n:2,type:"E",day:"38th",page:"p.50-51",hw:"Student Diary",
+     objectives:[
+      {skill:"Vocabulary", target:"Học thêm 5 từ bộ phận cơ thể động vật: arm, foot/feet, hand, leg, tail"},
+      {skill:"Grammar",    target:"Dùng have got (số nhiều): They've got (short legs). They haven't got (big heads)."},
+      {skill:"Speaking",   target:"Mô tả và so sánh 2 động vật dùng have got"},
+      {skill:"Grammar",    target:"Dùng câu mệnh lệnh vui: Let's do (the crocodile smile)."},
+     ],
+     diff_fast:["So sánh 2 động vật dùng cả have got và haven't got","Viết mô tả chi tiết con vật yêu thích"],
+     diff_slow:["Luyện câu khẳng định They've got trước","Dùng hình ảnh động vật để hỗ trợ"],
+    },
+    {n:3,type:"S",day:"40th",page:"p.52-53",hw:"Student Diary",
+     objectives:[
+      {skill:"Phonics",      target:"Nhận biết và phát âm đúng nguyên âm ngắn 'i' như trong 'river'"},
+      {skill:"Reading",      target:"Đọc hiểu story Unit 7 và kể lại nội dung chính"},
+      {skill:"Pronunciation",target:"Phát âm chuẩn và phân biệt âm 'i' với các âm khác"},
+     ],
+     diff_fast:["Tìm thêm từ có âm ngắn 'i'","Sáng tác câu chuyện về động vật yêu thích"],
+     diff_slow:["Nhận biết âm 'i' trong từ quen thuộc","Tô màu và viết tên động vật"],
+    },
+   ]
+  },
+  {id:8,name:"My clothes",emoji:"👕",color:"#0ea5e9",light:"#f0f9ff",
+   lessons:[
+    {n:1,type:"B",day:"42nd",page:"p.54-55",hw:"Student Diary",
+     objectives:[
+      {skill:"Vocabulary", target:"Nhận biết và đọc đúng 8 trang phục: cap, jacket, shoes, shorts, skirt, socks, trousers, T-shirt"},
+      {skill:"Listening",  target:"Nghe và trỏ đúng trang phục theo mô tả màu sắc"},
+      {skill:"Speaking",   target:"Mô tả trang phục nhân vật trong tranh bằng câu đơn"},
+     ],
+     diff_fast:["Mô tả trang phục toàn bộ nhân vật trong tranh","Thiết kế trang phục và viết mô tả đầy đủ"],
+     diff_slow:["Trỏ và nói tên trang phục qua hình ảnh","Ghép thẻ từ với quần áo thật"],
+    },
+    {n:2,type:"E",day:"43rd",page:"p.56-57",hw:"Student Diary",
+     objectives:[
+      {skill:"Grammar",  target:"Hỏi về sở hữu: Have you/Has he/she got (my blue T-shirt)?"},
+      {skill:"Grammar",  target:"Phủ định sở hữu: He/She hasn't got (red shorts)."},
+      {skill:"Grammar",  target:"Mô tả đồ vật đang có: She's got (an orange book)."},
+      {skill:"Speaking", target:"Hỏi và trả lời về trang phục dùng have got đầy đủ"},
+     ],
+     diff_fast:["Mô tả trang phục của mọi người trong lớp","Đặt câu hỏi và trả lời dạng game đoán"],
+     diff_slow:["Thực hành câu khẳng định trước khi học phủ định","Dùng hình ảnh trang phục thật để hỗ trợ"],
+    },
+    {n:3,type:"S",day:"45th",page:"p.58-59",hw:"Student Diary",
+     objectives:[
+      {skill:"Phonics",      target:"Phân biệt và phát âm đúng phụ âm 's' (spider) và 'sh' (shoe)"},
+      {skill:"Reading",      target:"Đọc hiểu story Unit 8 với tranh minh hoạ"},
+      {skill:"Pronunciation",target:"Đọc chuẩn các từ có 's' và 'sh' và không nhầm lẫn"},
+     ],
+     diff_fast:["Tìm thêm từ có âm 's' và 'sh'","Kể story bổ sung chi tiết sáng tạo"],
+     diff_slow:["Nghe phân biệt 2 âm qua bài nghe","Luyện đọc chậm từng từ từng âm"],
+    },
+   ]
+  },
+  {id:9,name:"Fun time!",emoji:"⚽",color:"#10b981",light:"#ecfdf5",
+   lessons:[
+    {n:1,type:"B",day:"49th",page:"p.64-65",hw:"Student Diary",
+     objectives:[
+      {skill:"Vocabulary", target:"Nhận biết và nói đúng 7 hoạt động: play basketball/football/tennis, play guitar/piano, ride a bike, swim, sing"},
+      {skill:"Listening",  target:"Nghe và trỏ đúng hoạt động khi được mô tả"},
+      {skill:"Speaking",   target:"Giới thiệu 2-3 hoạt động yêu thích bằng câu đơn"},
+     ],
+     diff_fast:["Mô tả hoạt động cuối tuần với 4-5 câu","Hỏi bạn về sở thích: What do you like?"],
+     diff_slow:["Nhận biết hoạt động qua hình ảnh trước","Học nhóm 3-4 hoạt động gần gũi trước"],
+    },
+    {n:2,type:"E",day:"50th",page:"p.66-67",hw:"Student Diary",
+     objectives:[
+      {skill:"Grammar",  target:"Dùng can để nói về khả năng: I/You can (swim). He/She can't (sing)."},
+      {skill:"Grammar",  target:"Dùng can để hỏi: Can you (play football)? Yes, I can. / No, I can't."},
+      {skill:"Speaking", target:"Hỏi và trả lời về khả năng bản thân và của bạn"},
+      {skill:"Writing",  target:"Viết 3 câu về khả năng bản thân dùng can/can't"},
+     ],
+     diff_fast:["Viết về khả năng của cả lớp dưới dạng bảng","Roleplay phỏng vấn bạn bè"],
+     diff_slow:["Thực hành câu khẳng định can trước","Dùng hình ảnh hỗ trợ khi hỏi/đáp"],
+    },
+    {n:3,type:"S",day:"52nd",page:"p.68-69",hw:"Student Diary",
+     objectives:[
+      {skill:"Phonics",      target:"Nhận biết và phát âm đúng nguyên âm dài 'ay', 'ai', 'ey' (day, snail, grey)"},
+      {skill:"Reading",      target:"Đọc hiểu story Unit 9 và kể lại nội dung chính"},
+      {skill:"Pronunciation",target:"Phân biệt và đọc chuẩn 3 cách viết cùng âm /eɪ/"},
+     ],
+     diff_fast:["Tìm thêm từ cho cả 3 cách viết của âm /eɪ/","Sáng tác câu chuyện dùng các từ đó"],
+     diff_slow:["Luyện từng âm riêng trước khi ghép","Tô màu theo nhóm âm: ay/ai/ey"],
+    },
+   ]
+  },
+  {id:10,name:"At the funfair",emoji:"🎡",color:"#8b5cf6",light:"#f5f3ff",
+   lessons:[
+    {n:1,type:"B",day:"54th",page:"p.70-71",hw:"Student Diary",
+     objectives:[
+      {skill:"Vocabulary", target:"Nhận biết và đọc đúng 6 phương tiện: boat, bus, helicopter, lorry, motorbike, plane"},
+      {skill:"Listening",  target:"Nghe và trỏ đúng phương tiện theo mô tả"},
+      {skill:"Speaking",   target:"Giới thiệu phương tiện yêu thích và lý do ngắn gọn"},
+     ],
+     diff_fast:["Phân loại phương tiện: trên không/trên bộ/trên nước","Mô tả chi tiết phương tiện yêu thích"],
+     diff_slow:["Trỏ và nói tên qua hình ảnh","Ghép thẻ từ với hình ảnh phương tiện"],
+    },
+    {n:2,type:"E",day:"55th",page:"p.72-73",hw:"Student Diary",
+     objectives:[
+      {skill:"Grammar",   target:"Dùng Present Continuous để hỏi: What are you doing?"},
+      {skill:"Grammar",   target:"Dùng Present Continuous để trả lời: I'm (riding a bike)."},
+      {skill:"Grammar",   target:"Dùng Present Continuous để xác nhận: Are you (driving)? Yes/No."},
+      {skill:"Speaking",  target:"Mô tả hành động đang diễn ra trong tranh"},
+     ],
+     diff_fast:["Mô tả toàn bộ cảnh trong tranh dùng present continuous","Đặt câu hỏi và trả lời về hành động theo cặp"],
+     diff_slow:["Thực hành I'm + V-ing với hành động thật","Điền vào chỗ trống có gợi ý từ"],
+    },
+    {n:3,type:"S",day:"57th",page:"p.74-75",hw:"Student Diary",
+     objectives:[
+      {skill:"Phonics",      target:"Nhận biết và phát âm đúng phụ âm cuối 'ng' như trong 'singing'"},
+      {skill:"Reading",      target:"Đọc hiểu story Unit 10 và phân tích nội dung"},
+      {skill:"Pronunciation",target:"Phát âm chuẩn từ kết thúc bằng '-ng' và '-ing'"},
+     ],
+     diff_fast:["Tìm thêm từ có âm '-ng'","Mô tả hành động nhân vật trong story"],
+     diff_slow:["Nghe và nhận biết âm '-ng'","Luyện đọc chậm từng từ có âm '-ng'"],
+    },
+   ]
+  },
+  {id:11,name:"Our house",emoji:"🏠",color:"#ec4899",light:"#fdf2f8",
+   lessons:[
+    {n:1,type:"B",day:"61st",page:"p.78-79",hw:"Student Diary",
+     objectives:[
+      {skill:"Vocabulary", target:"Nhận biết và đọc đúng 6 phòng trong nhà: bathroom, bedroom, dining room, hall, kitchen, living room"},
+      {skill:"Listening",  target:"Nghe và trỏ đúng phòng khi được mô tả"},
+      {skill:"Speaking",   target:"Giới thiệu ngôi nhà và các phòng bằng câu đơn"},
+     ],
+     diff_fast:["Mô tả chi tiết từng phòng trong nhà","Vẽ sơ đồ nhà và giới thiệu từng phòng"],
+     diff_slow:["Trỏ và nói tên phòng qua hình ảnh","Ghép thẻ từ với ảnh từng phòng"],
+    },
+    {n:2,type:"E",day:"62nd",page:"p.80-81",
+     objectives:[
+      {skill:"Grammar",  target:"Hỏi về hành động đang diễn ra: What's he/she doing?"},
+      {skill:"Grammar",  target:"Trả lời về hành động: He's/She's (drawing a picture)."},
+      {skill:"Speaking", target:"Mô tả hành động của thành viên gia đình trong các phòng"},
+      {skill:"Writing",  target:"Viết 2-3 câu mô tả hành động trong nhà"},
+     ],
+     diff_fast:["Mô tả toàn bộ cảnh gia đình dùng present continuous","Viết đoạn 4-5 câu về buổi tối trong nhà"],
+     diff_slow:["Thực hành He's/She's + V-ing với hình ảnh","Điền vào chỗ trống có gợi ý"],
+    },
+    {n:3,type:"S",day:"64th",page:"p.82-83",
+     objectives:[
+      {skill:"Phonics",      target:"Nhận biết và phát âm đúng phụ âm đầu 'm' như trong 'mouse'"},
+      {skill:"Reading",      target:"Đọc hiểu story Unit 11 và kể lại nội dung"},
+      {skill:"Pronunciation",target:"Phát âm chuẩn các từ bắt đầu bằng 'm'"},
+     ],
+     diff_fast:["Tìm thêm từ bắt đầu bằng 'm'","Kể story và bổ sung chi tiết về ngôi nhà"],
+     diff_slow:["Nhận biết âm 'm' đầu từ","Viết các từ bắt đầu bằng 'm' đã học"],
+    },
+   ]
+  },
+  {id:12,name:"Party time!",emoji:"🎉",color:"#f59e0b",light:"#fffbeb",
+   lessons:[
+    {n:1,type:"B",day:"66th",page:"p.84-85",
+     objectives:[
+      {skill:"Vocabulary", target:"Nhận biết và đọc đúng 7 từ thức ăn: apple, banana, burger, cake, chocolate, fish, ice cream"},
+      {skill:"Listening",  target:"Nghe và trỏ đúng thức ăn theo mô tả"},
+      {skill:"Speaking",   target:"Giới thiệu menu tiệc sinh nhật dùng từ vựng đã học"},
+     ],
+     diff_fast:["Viết menu hoàn chỉnh cho bữa tiệc","Mô tả thức ăn với màu sắc và tính từ"],
+     diff_slow:["Trỏ và nói tên thức ăn qua hình ảnh","Ghép thẻ từ với hình ảnh thức ăn"],
+    },
+    {n:2,type:"E",day:"67th",page:"p.86-87",
+     objectives:[
+      {skill:"Grammar",  target:"Dùng Present Simple với like: I like (apples). I don't like (cake)."},
+      {skill:"Grammar",  target:"Hỏi và trả lời: Do you like (fish)? Yes, I do. / No, I don't."},
+      {skill:"Speaking", target:"Nói về sở thích ăn uống cá nhân tự nhiên và tự tin"},
+      {skill:"Writing",  target:"Viết 3 câu về thức ăn mình thích và không thích"},
+     ],
+     diff_fast:["Điều tra sở thích cả lớp và viết báo cáo ngắn","Viết đoạn 4-5 câu về bữa ăn yêu thích"],
+     diff_slow:["Thực hành I like... với hình ảnh hỗ trợ","Điền vào chỗ trống có gợi ý từ"],
+    },
+    {n:3,type:"S",day:"69th",page:"p.88-89",
+     objectives:[
+      {skill:"Phonics",      target:"Ôn tập toàn bộ âm đã học: r, b, p, d, t, a, e, th, i, sh, s, ng, m, ai/ay"},
+      {skill:"Reading",      target:"Đọc hiểu story Unit 12 — bài tổng kết toàn chương trình"},
+      {skill:"Pronunciation",target:"Phát âm chuẩn và phân biệt tất cả âm đã học trong năm"},
+     ],
+     diff_fast:["Tự sáng tác story ngắn dùng nhiều âm đã học","Đọc to và rõ ràng trước cả lớp"],
+     diff_slow:["Ôn lại từng âm theo nhóm nhỏ","Đọc story chậm với sự hỗ trợ của GV"],
+    },
+   ]
+  },
+];
+
+const TESTS = [
+  {id:1, name:"Test 01", day:"12th", units:[1,2], label:"Unit 1–2"},
+  {id:2, name:"Test 02", day:"24th", units:[3,4], label:"Unit 3–4"},
+  {id:3, name:"Test 03", day:"36th", units:[5,6], label:"Unit 5–6"},
+  {id:4, name:"Test 04", day:"48th", units:[7,8], label:"Unit 7–8"},
+  {id:5, name:"Test 05", day:"60th", units:[9,10], label:"Unit 9–10"},
+  {id:6, name:"Mid-Term Test 1", day:"After U6 Review", units:[1,2,3,4,5,6], label:"Mid-Term (Unit 1–6)", midterm:true},
+  {id:7, name:"Test 06", day:"72nd", units:[11,12], label:"Unit 11–12"},
+  {id:8, name:"Mid-Term Test 2", day:"After U12 Review", units:[7,8,9,10,11,12], label:"Final (Unit 7–12)", midterm:true},
+];
+
+// Score labels: 0=Chưa đạt, 1=Đạt, 2=Tốt, 3=Xuất sắc
+const SCORE_LABELS = ["Chưa đạt","Đạt","Tốt","Xuất sắc"];
+const SCORE_COLORS = ["#dc2626","#d97706","#2563eb","#16a34a"];
+const SCORE_BG     = ["#fef2f2","#fffbeb","#eff6ff","#f0fdf4"];
+
+// ── DEFAULT STUDENTS ──
+let STUDENTS = [
+  {id:1,name:"Nguyễn Minh Anh",color:"#2563eb",photo:null},
+  {id:2,name:"Trần Bảo Châu",color:"#16a34a",photo:null},
+  {id:3,name:"Lê Hoàng Nam",color:"#dc2626",photo:null},
+  {id:4,name:"Phạm Thu Hà",color:"#7c3aed",photo:null},
+  {id:5,name:"Đỗ Quốc Bảo",color:"#d97706",photo:null},
+  {id:6,name:"Vũ Thị Lan",color:"#ec4899",photo:null},
+  {id:7,name:"Ngô Đức Huy",color:"#0d9488",photo:null},
+  {id:8,name:"Bùi Khánh Linh",color:"#ea580c",photo:null},
+  {id:9,name:"Đinh Văn Tuấn",color:"#64748b",photo:null},
+  {id:10,name:"Hoàng Phương Thảo",color:"#8b5cf6",photo:null},
+];
+
+// ── STATE ──
+// scores[unitId][lessonN][studentId][objIdx] = 0–3
+// testScores[testId][studentId] = {score, note}
+let scores = {};
+let testData = {};
+let comments = {};  // comments[studentId][scope] = text  scope="unit_1" or "lesson_1_1"
+
+let activeTab   = 'lesson';
+let activeUnitId = 1;
+let activeLessonN= 1;
+let activeTestId = 1;
+let activeReportStu = 1;
+let activeReportScope = 'overview'; // 'overview'|'unit_N'|'lesson_N_N'
+
+function loadData(){
+  try{
+    const s = localStorage.getItem('kb1v3_scores'); if(s) scores=JSON.parse(s);
+    const t = localStorage.getItem('kb1v3_tests');  if(t) testData=JSON.parse(t);
+    const c = localStorage.getItem('kb1v3_comments');if(c) comments=JSON.parse(c);
+    const st= localStorage.getItem('kb1v3_students');if(st) STUDENTS=JSON.parse(st);
+  }catch(e){}
+}
+function saveAll(){
+  localStorage.setItem('kb1v3_scores',JSON.stringify(scores));
+  localStorage.setItem('kb1v3_tests', JSON.stringify(testData));
+  localStorage.setItem('kb1v3_comments',JSON.stringify(comments));
+  localStorage.setItem('kb1v3_students',JSON.stringify(STUDENTS));
+  toast('💾 Đã lưu!');
+}
+
+// ── Score helpers ──
+function getS(uId,lN,sId,oIdx){ return scores[uId]?.[lN]?.[sId]?.[oIdx]??-1; }
+function setS(uId,lN,sId,oIdx,v){
+  if(!scores[uId]) scores[uId]={};
+  if(!scores[uId][lN]) scores[uId][lN]={};
+  if(!scores[uId][lN][sId]) scores[uId][lN][sId]={};
+  scores[uId][lN][sId][oIdx]=v;
+}
+function getTD(tId,sId){ return testData[tId]?.[sId]||{score:'',note:''}; }
+function setTD(tId,sId,k,v){
+  if(!testData[tId]) testData[tId]={};
+  if(!testData[tId][sId]) testData[tId][sId]={score:'',note:''};
+  testData[tId][sId][k]=v;
+}
+function getCmt(sId,scope){ return comments[sId]?.[scope]||''; }
+function setCmt(sId,scope,v){
+  if(!comments[sId]) comments[sId]={};
+  comments[sId][scope]=v;
+}
+
+// ── Averages ──
+function lessonAvg(uId,lN,sId){
+  const unit=UNITS.find(u=>u.id===uId);
+  const lesson=unit?.lessons.find(l=>l.n===lN);
+  if(!lesson) return -1;
+  const vals=lesson.objectives.map((_,i)=>getS(uId,lN,sId,i)).filter(v=>v>=0);
+  return vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : -1;
+}
+function unitAvg(uId,sId){
+  const unit=UNITS.find(u=>u.id===uId);
+  if(!unit) return -1;
+  const vals=unit.lessons.map(l=>lessonAvg(uId,l.n,sId)).filter(v=>v>=0);
+  return vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : -1;
+}
+function overallAvg(sId){
+  const vals=UNITS.map(u=>unitAvg(u.id,sId)).filter(v=>v>=0);
+  return vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : -1;
+}
+function skillAvg(sId,skillName){
+  let sum=0,cnt=0;
+  UNITS.forEach(u=>u.lessons.forEach(l=>{
+    l.objectives.forEach((o,i)=>{
+      if(o.skill===skillName){
+        const v=getS(u.id,l.n,sId,i);
+        if(v>=0){sum+=v;cnt++;}
+      }
+    });
+  }));
+  return cnt?sum/cnt:-1;
+}
+
+function scoreColor(v){ return v<0?'#94a3b8':SCORE_COLORS[Math.round(v)]||SCORE_COLORS[3]; }
+function scoreBg(v){ return v<0?'#f8fafc':SCORE_BG[Math.round(v)]||SCORE_BG[3]; }
+function scoreLabel(v){ if(v<0) return '–'; return SCORE_LABELS[Math.round(v)]||'–'; }
+function scoreGrade(v){
+  if(v<0) return {label:'–',col:'#94a3b8',bg:'#f8fafc'};
+  const r=Math.round(v);
+  return {label:SCORE_LABELS[r],col:SCORE_COLORS[r],bg:SCORE_BG[r]};
+}
+function scGradeFromNum(v){ // 0-10 test score
+  v=parseFloat(v);
+  if(isNaN(v)) return {label:'–',col:'#94a3b8',bg:'#f8fafc'};
+  if(v>=9) return {label:'Xuất sắc',col:'#16a34a',bg:'#f0fdf4'};
+  if(v>=7) return {label:'Tốt',col:'#2563eb',bg:'#eff6ff'};
+  if(v>=5) return {label:'Đạt',col:'#d97706',bg:'#fffbeb'};
+  return {label:'Cần CG',col:'#dc2626',bg:'#fef2f2'};
+}
+function initials(name){ return name.split(' ').map(w=>w[0]).slice(-2).join('').toUpperCase(); }
+
+// ─────────────────────────────────────────────────
+//  SIDEBAR
+// ─────────────────────────────────────────────────
+function renderSidebar(){
+  const sb=document.getElementById('sidebar');
+  let html=`<div class="sb-label">Chương trình học</div>`;
+  UNITS.forEach(u=>{
+    const open=u.id===activeUnitId;
+    html+=`<div class="sb-unit">
+      <div class="sb-unit-h ${open?'open':''}" onclick="toggleUnit(${u.id})">
+        <div class="sb-uico" style="background:${u.light};color:${u.color}">${u.emoji}</div>
+        <span style="flex:1;font-size:12.5px">U${u.id}: ${u.name}</span>
+        <span class="sb-caret">${open?'▲':'▼'}</span>
+      </div>
+      <div class="sb-children ${open?'open':''}">
+        ${u.lessons.map(l=>{
+          const on=activeTab==='lesson'&&activeUnitId===u.id&&activeLessonN===l.n;
+          const typeLabel={B:'Vocab',E:'Lang',S:'Story'}[l.type]||l.type;
+          return `<div class="sb-item ${on?'on':''}" onclick="selectLesson(${u.id},${l.n})">
+            <span class="sb-pill p-${l.type}">${typeLabel}</span>
+            Lesson ${l.n}
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+    // Insert tests after certain units
+    const testMap={2:[1],4:[2],6:[3,6],8:[4],10:[5],12:[7,8]};
+    if(testMap[u.id]){
+      testMap[u.id].forEach(tid=>{
+        const t=TESTS.find(x=>x.id===tid);
+        if(!t) return;
+        const on=activeTab==='test'&&activeTestId===tid;
+        const bg=t.midterm?'background:#fef3c7;color:#92400e;border:1px solid #fde68a':'background:#f0fdf4;color:#065f46;border:1px solid #bbf7d0';
+        html+=`<div class="sb-special ${on?'on':''}" style="${bg}" onclick="selectTest(${tid})">
+          ${t.midterm?'📊':'📋'} ${t.name}
+        </div>`;
+      });
+    }
+    // After unit 6: Review block
+    if(u.id===6){
+      html+=`<div class="sb-special" style="background:#f5f3ff;color:#5b21b6;border:1px solid #ddd6fe" onclick="selectSpecial('review_mid')">
+        🔁 Review Mid-Term (2 buổi)
+      </div>`;
+    }
+    // After unit 12: Review block
+    if(u.id===12){
+      html+=`<div class="sb-special" style="background:#f5f3ff;color:#5b21b6;border:1px solid #ddd6fe" onclick="selectSpecial('review_final')">
+        🔁 Review Final (2 buổi)
+      </div>`;
+    }
+  });
+  sb.innerHTML=html;
+}
+
+function toggleUnit(id){ activeUnitId=id; renderSidebar(); }
+function selectLesson(uId,lN){
+  activeUnitId=uId; activeLessonN=lN;
+  switchTabDirect('lesson'); renderLesson(); renderSidebar();
+}
+function selectTest(id){
+  activeTestId=id; switchTabDirect('test'); renderTest(); renderSidebar();
+}
+function selectSpecial(type){
+  document.getElementById('lesson-content').innerHTML=buildReviewPage(type);
+  switchTabDirect('lesson'); renderSidebar();
+}
+
+function buildReviewPage(type){
+  const isMid = type==='review_mid';
+  const label = isMid?'Mid-Term Review (Unit 1–6)':'Final Review (Unit 7–12)';
+  const units  = isMid?UNITS.slice(0,6):UNITS.slice(6,12);
+  return `<div class="card">
+    <div class="card-head">
+      <div class="card-title">🔁 ${label}</div>
+      <div style="font-size:11.5px;color:var(--muted)">2 buổi ôn tập trước kỳ thi</div>
+    </div>
+    <div class="card-body">
+      <p style="font-size:13px;color:var(--ink2);margin-bottom:14px">Ôn tập toàn bộ từ vựng, ngữ pháp và kỹ năng của các Unit sau:</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        ${units.map(u=>`<div style="background:${u.light};border-radius:8px;padding:12px;border:1.5px solid ${u.color}30">
+          <div style="font-size:16px;margin-bottom:4px">${u.emoji}</div>
+          <div style="font-size:13px;font-weight:700;color:${u.color}">Unit ${u.id}</div>
+          <div style="font-size:12px;color:var(--muted)">${u.name}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+// ─────────────────────────────────────────────────
+//  TAB SWITCH
+// ─────────────────────────────────────────────────
+function switchTab(name,btn){
+  document.querySelectorAll('.tb-tab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  switchTabDirect(name);
+}
+function switchTabDirect(name){
+  activeTab=name;
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.getElementById('view-'+name).classList.add('on');
+  if(name==='lesson') renderLesson();
+  if(name==='test') renderTest();
+  if(name==='overview') renderOverview();
+  if(name==='report') renderReport();
+  if(name==='students') renderStudents();
+}
+
+// ─────────────────────────────────────────────────
+//  LESSON VIEW — OBJECTIVE TABLE
+// ─────────────────────────────────────────────────
+function renderLesson(){
+  const unit   = UNITS.find(u=>u.id===activeUnitId);
+  const lesson = unit?.lessons.find(l=>l.n===activeLessonN);
+  if(!unit||!lesson){document.getElementById('lesson-content').innerHTML='';return;}
+
+  const typeInfo = {
+    B:{label:'📝 Vocabulary & Intro',bg:'#dbeafe',tc:'#1d4ed8'},
+    E:{label:'💬 Language Extension',bg:'#d1fae5',tc:'#065f46'},
+    S:{label:'📖 Story & Phonics', bg:'#ede9fe',tc:'#5b21b6'},
+  }[lesson.type]||{label:lesson.type,bg:'#f1f5f9',tc:'#475569'};
+
+  // student selector
+  const stuHtml = `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+    ${STUDENTS.map(s=>`
+      <div onclick="window._activeLessonStu=${s.id};renderLessonTable(${unit.id},${lesson.n})"
+        style="display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;cursor:pointer;
+          border:1.5px solid ${s.id===window._activeLessonStu?s.color:'var(--line)'};
+          background:${s.id===window._activeLessonStu?s.color+'15':'white'};transition:all .15s">
+        <div style="width:22px;height:22px;border-radius:50%;background:${s.color};display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:white;flex-shrink:0">${initials(s.name)}</div>
+        <span style="font-size:12px;font-weight:600;color:${s.id===window._activeLessonStu?s.color:'var(--ink2)'}">${s.name.split(' ').slice(-1)[0]}</span>
+      </div>`).join('')}
+    <button class="btn btn-outline btn-sm" onclick="renderAllStudentLesson(${unit.id},${lesson.n})">👥 Tất cả</button>
+  </div>`;
+
+  document.getElementById('lesson-content').innerHTML = `
+    <div class="card">
+      <div class="card-head" style="border-left:4px solid ${unit.color}">
+        <div>
+          <div class="card-title">${unit.emoji} Unit ${unit.id}: ${unit.name} — Lesson ${lesson.n}</div>
+          <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">
+            <span class="page-badge" style="background:${typeInfo.bg};color:${typeInfo.tc}">${typeInfo.label}</span>
+            <span class="page-badge" style="background:var(--bg);color:var(--muted)">📄 ${lesson.page}</span>
+            ${lesson.hw?`<span class="page-badge" style="background:#fef3c7;color:#92400e">📓 ${lesson.hw}</span>`:''}
+            <span class="page-badge" style="background:var(--bg);color:var(--muted)">📅 Buổi ${lesson.day}</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline btn-sm" onclick="toggleDiff()">⚡ Differentiation</button>
+          <button class="btn btn-blue btn-sm" onclick="switchTab('report',document.querySelectorAll('.tb-tab')[3])">📄 Report</button>
+        </div>
+      </div>
+      <div class="card-body" style="padding-bottom:0">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:10px">
+          ⚡ Differentiation
+        </div>
+        <div class="diff-grid" id="diff-section" style="display:none;padding:0 0 14px 0">
+          <div class="diff-block" style="background:#f0fdf4;border:1.5px solid #bbf7d0">
+            <div class="diff-title" style="color:#15803d">🚀 HS Nhanh</div>
+            ${lesson.diff_fast.map(d=>`<div class="diff-li">${d}</div>`).join('')}
+          </div>
+          <div class="diff-block" style="background:#fffbeb;border:1.5px solid #fde68a">
+            <div class="diff-title" style="color:#b45309">🐢 HS Chậm hơn</div>
+            ${lesson.diff_slow.map(d=>`<div class="diff-li">${d}</div>`).join('')}
+          </div>
+        </div>
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:10px">
+          🎯 Đánh giá mục tiêu (0=Chưa đạt · 1=Đạt · 2=Tốt · 3=Xuất sắc)
+        </div>
+        ${stuHtml}
+        <div id="lesson-table-wrap"></div>
+      </div>
+    </div>`;
+
+  if(!window._activeLessonStu) window._activeLessonStu = STUDENTS[0]?.id;
+  renderLessonTable(unit.id,lesson.n);
+}
+
+function toggleDiff(){
+  const el=document.getElementById('diff-section');
+  if(el) el.style.display = el.style.display==='none'?'grid':'none';
+}
+
+function renderLessonTable(uId,lN){
+  const unit   = UNITS.find(u=>u.id===uId);
+  const lesson = unit?.lessons.find(l=>l.n===lN);
+  if(!lesson) return;
+  const sId = window._activeLessonStu;
+  const st  = STUDENTS.find(s=>s.id===sId);
+
+  let html=`<div style="overflow-x:auto">
+  <table class="obj-table">
+    <thead><tr>
+      <th>Kỹ năng</th>
+      <th>Mục tiêu cụ thể</th>
+      ${[0,1,2,3].map(v=>`<th style="min-width:56px"><span style="font-size:12px;font-weight:800;color:${SCORE_COLORS[v]}">${v}</span><br><span style="font-size:9px;font-weight:600">${SCORE_LABELS[v]}</span></th>`).join('')}
+      <th style="min-width:70px">Mức đạt</th>
+      <th style="min-width:60px">Đánh giá</th>
+    </tr></thead>
+    <tbody>`;
+
+  lesson.objectives.forEach((obj,i)=>{
+    const cur=getS(uId,lN,sId,i);
+    const sc=cur>=0?cur:-1;
+    const col=sc>=0?SCORE_COLORS[sc]:'#94a3b8';
+    const bg2=sc>=0?SCORE_BG[sc]:'white';
+    const pct=sc>=0?((sc/3)*100).toFixed(0):0;
+    const skC=SK_COLORS[obj.skill]||{bg:'#f1f5f9',tc:'#475569'};
+
+    html+=`<tr>
+      <td><span class="sk-tag" style="background:${skC.bg};color:${skC.tc}">${obj.skill}</span></td>
+      <td><div class="obj-target-text">${obj.target}</div></td>
+      ${[0,1,2,3].map(v=>`<td class="score-cell">
+        <div class="score-dot ${sc===v?'d'+v:''}"
+          onclick="clickObjScore(${uId},${lN},${sId},${i},${v},this)">${v}</div>
+      </td>`).join('')}
+      <td class="avg-cell">
+        <div style="font-size:14px;font-weight:800;color:${col}">${sc>=0?sc:'–'}</div>
+        <div class="pct-bar-wrap" style="width:72px"><div class="pct-bar" style="width:${pct}%;background:${col}"></div></div>
+      </td>
+      <td class="score-cell" style="background:${bg2}">
+        <span class="grade-chip" style="background:${bg2};color:${col};font-size:10px">${sc>=0?SCORE_LABELS[sc]:'–'}</span>
+      </td>
+    </tr>`;
+  });
+
+  // Overall row
+  const avg=lessonAvg(uId,lN,sId);
+  const avgG=scoreGrade(avg);
+  html+=`<tr style="background:#f8f9fc;font-weight:700">
+    <td colspan="2" style="font-size:12px;font-weight:800;color:var(--navy)">📊 ĐIỂM TRUNG BÌNH LESSON</td>
+    <td colspan="4"></td>
+    <td class="avg-cell" style="font-size:16px;font-weight:900;color:${avgG.col}">${avg>=0?avg.toFixed(1):'–'}</td>
+    <td style="text-align:center"><span class="grade-chip" style="background:${avgG.bg};color:${avgG.col}">${avgG.label}</span></td>
+  </tr>`;
+  html+=`</tbody></table></div>`;
+
+  // Note
+  const note=getCmt(sId,`lesson_${uId}_${lN}`);
+  html+=`<div style="margin-top:12px;margin-bottom:16px">
+    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:6px">💬 Nhận xét nhanh cho ${st?.name||''}</div>
+    <textarea style="width:100%;border:1.5px solid var(--line);border-radius:8px;padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:13px;resize:vertical;min-height:54px;outline:none;transition:border .15s"
+      placeholder="Nhận xét của giáo viên..."
+      onfocus="this.style.borderColor='var(--blue)'" onblur="this.style.borderColor='var(--line)'"
+      onchange="setCmt(${sId},'lesson_${uId}_${lN}',this.value)">${note}</textarea>
+  </div>`;
+
+  document.getElementById('lesson-table-wrap').innerHTML=html;
+}
+
+function renderAllStudentLesson(uId,lN){
+  const unit   = UNITS.find(u=>u.id===uId);
+  const lesson = unit?.lessons.find(l=>l.n===lN);
+  if(!lesson) return;
+
+  let html=`<div style="overflow-x:auto"><table class="obj-table">
+    <thead><tr>
+      <th>Mục tiêu</th>
+      <th style="min-width:180px">Nội dung</th>
+      ${STUDENTS.map(s=>`<th style="min-width:80px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:3px">
+          <div style="width:22px;height:22px;border-radius:50%;background:${s.color};display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:white">${initials(s.name)}</div>
+          <span style="font-size:9px;font-weight:600;color:white;max-width:70px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${s.name.split(' ').slice(-1)[0]}</span>
+        </div>
+      </th>`).join('')}
+    </tr></thead><tbody>`;
+
+  lesson.objectives.forEach((obj,i)=>{
+    const skC=SK_COLORS[obj.skill]||{bg:'#f1f5f9',tc:'#475569'};
+    html+=`<tr>
+      <td><span class="sk-tag" style="background:${skC.bg};color:${skC.tc}">${obj.skill}</span></td>
+      <td><div class="obj-target-text" style="font-size:11.5px">${obj.target.substring(0,60)}${obj.target.length>60?'...':''}</div></td>
+      ${STUDENTS.map(s=>{
+        const v=getS(uId,lN,s.id,i);
+        if(v<0) return `<td class="score-cell"><div class="score-dot" onclick="clickObjScore(${uId},${lN},${s.id},${i},0,this);renderAllStudentLesson(${uId},${lN})">–</div></td>`;
+        return `<td class="score-cell" style="background:${SCORE_BG[v]}">
+          <div class="rpt-level-dot" style="background:${SCORE_COLORS[v]};color:white;width:24px;height:24px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;cursor:pointer"
+            onclick="clickObjScore(${uId},${lN},${s.id},${i},(${v}+1)%4,this);renderAllStudentLesson(${uId},${lN})">${v}</div>
+        </td>`;
+      }).join('')}
+    </tr>`;
+  });
+
+  // Avg row
+  html+=`<tr style="background:#f8f9fc">
+    <td colspan="2" style="font-size:11.5px;font-weight:800;color:var(--navy)">📊 Trung bình</td>
+    ${STUDENTS.map(s=>{
+      const a=lessonAvg(uId,lN,s.id);
+      const g=scoreGrade(a);
+      return `<td class="score-cell" style="background:${g.bg}">
+        <span style="font-size:13px;font-weight:800;color:${g.col}">${a>=0?a.toFixed(1):'–'}</span>
+      </td>`;
+    }).join('')}
+  </tr>`;
+  html+=`</tbody></table></div>`;
+  document.getElementById('lesson-table-wrap').innerHTML=html;
+}
+
+function clickObjScore(uId,lN,sId,oIdx,newV,el){
+  const cur=getS(uId,lN,sId,oIdx);
+  const v = (cur===newV)?-1:newV; // toggle off → -1 = unset
+  if(v<0){
+    if(scores[uId]?.[lN]?.[sId]) delete scores[uId][lN][sId][oIdx];
+  } else {
+    setS(uId,lN,sId,oIdx,v);
+  }
+  // Re-render current view
+  const wrap=document.getElementById('lesson-table-wrap');
+  if(wrap){
+    const cols=wrap.querySelector('th:first-child');
+    if(cols&&cols.textContent.includes('Mục tiêu')) renderAllStudentLesson(uId,lN);
+    else renderLessonTable(uId,lN);
+  }
+}
+
+// ─────────────────────────────────────────────────
+//  TEST VIEW
+// ─────────────────────────────────────────────────
+function renderTest(){
+  const t=TESTS.find(x=>x.id===activeTestId);
+  if(!t) return;
+  const isMid=t.midterm;
+
+  let html=`<div class="card">
+    <div class="card-head" style="background:${isMid?'linear-gradient(135deg,#fef3c7,#fde68a)':'linear-gradient(135deg,#f0fdf4,#d1fae5)'}">
+      <div>
+        <div class="card-title" style="font-family:'DM Serif Display',serif;font-size:17px;color:${isMid?'#78350f':'#065f46'}">${isMid?'📊':'📋'} ${t.name}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px">Phạm vi: ${t.label} &nbsp;|&nbsp; Thang điểm: 10</div>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="fillTestDemo(${t.id})">🎲 Demo</button>
+    </div>
+    <div class="card-body">
+      <div style="display:flex;gap:8px;margin-bottom:14px;font-size:12px;color:var(--muted);flex-wrap:wrap">
+        <span>9–10: <b style="color:#16a34a">Xuất sắc</b></span>
+        <span>7–8: <b style="color:#2563eb">Tốt</b></span>
+        <span>5–6: <b style="color:#d97706">Đạt</b></span>
+        <span>1–4: <b style="color:#dc2626">Cần CG</b></span>
+      </div>
+      <table class="test-table">
+        <thead><tr>
+          <th>Học sinh</th><th>Điểm</th><th>Xếp loại</th><th>Nhận xét</th>
+        </tr></thead>
+        <tbody>
+          ${STUDENTS.map(s=>{
+            const d=getTD(t.id,s.id);
+            const g=scGradeFromNum(d.score);
+            return `<tr>
+              <td><div style="display:flex;align-items:center;gap:8px">
+                <div style="width:28px;height:28px;border-radius:7px;background:${s.color};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:white">${initials(s.name)}</div>
+                <span style="font-weight:600">${s.name}</span>
+              </div></td>
+              <td><input class="sc-inp ${scClass(d.score)}" id="ts_${t.id}_${s.id}" type="number" min="1" max="10" step="0.5"
+                value="${d.score}" placeholder="–"
+                oninput="onTestInp(${t.id},${s.id},this)"></td>
+              <td><span id="tg_${t.id}_${s.id}" class="grade-chip" style="background:${g.bg};color:${g.col}">${g.label}</span></td>
+              <td><input style="border:1.5px solid var(--line);border-radius:6px;padding:5px 10px;font-family:'DM Sans',sans-serif;font-size:12.5px;width:220px;outline:none"
+                placeholder="Nhận xét..." value="${d.note||''}"
+                onchange="setTD(${t.id},${s.id},'note',this.value)"></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+      <div id="test-stat-${t.id}" style="margin-top:12px;padding:10px 14px;background:var(--bg);border-radius:8px;font-size:12.5px;color:var(--muted)"></div>
+    </div>
+  </div>`;
+  document.getElementById('test-content').innerHTML=html;
+  updateTestStat(t.id);
+}
+function scClass(v){
+  v=parseFloat(v);
+  if(isNaN(v)) return '';
+  if(v>=9) return 'ex'; if(v>=7) return 'good'; if(v>=5) return 'ok'; return 'low';
+}
+function onTestInp(tId,sId,el){
+  let v=parseFloat(el.value);
+  if(isNaN(v)){setTD(tId,sId,'score','');el.className='sc-inp';document.getElementById(`tg_${tId}_${sId}`).innerHTML='–';updateTestStat(tId);return;}
+  v=Math.min(10,Math.max(1,v)); el.value=v;
+  setTD(tId,sId,'score',v); el.className='sc-inp '+scClass(v);
+  const g=scGradeFromNum(v);
+  document.getElementById(`tg_${tId}_${sId}`).style.cssText=`background:${g.bg};color:${g.col}`;
+  document.getElementById(`tg_${tId}_${sId}`).textContent=g.label;
+  updateTestStat(tId);
+}
+function updateTestStat(tId){
+  const el=document.getElementById(`test-stat-${tId}`);
+  if(!el) return;
+  const vals=STUDENTS.map(s=>parseFloat(getTD(tId,s.id).score)).filter(v=>!isNaN(v));
+  if(!vals.length){el.innerHTML='Chưa có dữ liệu';return;}
+  const avg=(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1);
+  el.innerHTML=`<b>Thống kê:</b> &nbsp; TB: <b>${avg}</b> &nbsp;|&nbsp; Cao nhất: <b>${Math.max(...vals)}</b> &nbsp;|&nbsp; Thấp nhất: <b>${Math.min(...vals)}</b> &nbsp;|&nbsp; Xuất sắc: <b>${vals.filter(v=>v>=9).length}</b> HS &nbsp;|&nbsp; Tốt: <b>${vals.filter(v=>v>=7&&v<9).length}</b> HS`;
+}
+function fillTestDemo(tId){
+  STUDENTS.forEach(s=>{
+    const v=parseFloat((Math.random()*4+6).toFixed(1));
+    setTD(tId,s.id,'score',v);
+    const el=document.getElementById(`ts_${tId}_${s.id}`);
+    if(el){el.value=v;el.className='sc-inp '+scClass(v);}
+    const tg=document.getElementById(`tg_${tId}_${s.id}`);
+    if(tg){const g=scGradeFromNum(v);tg.style.cssText=`background:${g.bg};color:${g.col}`;tg.textContent=g.label;}
+  });
+  updateTestStat(tId); toast('🎲 Demo done!');
+}
+
+// ─────────────────────────────────────────────────
+//  OVERVIEW
+// ─────────────────────────────────────────────────
+function renderOverview(){
+  let allV=[];
+  STUDENTS.forEach(s=>UNITS.forEach(u=>u.lessons.forEach(l=>l.objectives.forEach((_,i)=>{
+    const v=getS(u.id,l.n,s.id,i); if(v>=0) allV.push(v);
+  }))));
+  const classAvg=allV.length?(allV.reduce((a,b)=>a+b,0)/allV.length).toFixed(2):'–';
+  const pct=Math.round(allV.length/(STUDENTS.length*UNITS.reduce((s,u)=>s+u.lessons.reduce((s2,l)=>s2+l.objectives.length,0),0))*100);
+
+  let html=`<div class="ov-stats">
+    <div class="ov-stat"><div class="ov-stat-val" style="color:var(--navy)">${classAvg}</div><div class="ov-stat-lbl">Mức TB lớp (0–3)</div></div>
+    <div class="ov-stat"><div class="ov-stat-val" style="color:var(--teal)">${pct||0}%</div><div class="ov-stat-lbl">Hoàn thành đánh giá</div></div>
+    <div class="ov-stat"><div class="ov-stat-val" style="color:var(--purple)">${STUDENTS.length}</div><div class="ov-stat-lbl">Học sinh</div></div>
+    <div class="ov-stat"><div class="ov-stat-val" style="color:var(--amber)">${TESTS.length}</div><div class="ov-stat-lbl">Bài kiểm tra</div></div>
+  </div>
+  <div style="font-family:'DM Serif Display',serif;font-size:17px;color:var(--navy);margin-bottom:14px">Kết quả từng học sinh</div>
+  <div class="ov-grid">`;
+
+  const allSkills=[...new Set(UNITS.flatMap(u=>u.lessons.flatMap(l=>l.objectives.map(o=>o.skill))))];
+
+  STUDENTS.forEach(s=>{
+    const oa=overallAvg(s.id); const g=scoreGrade(oa);
+    let testAvgHtml='–';
+    const tvals=TESTS.map(t=>parseFloat(getTD(t.id,s.id).score)).filter(v=>!isNaN(v));
+    if(tvals.length) testAvgHtml=(tvals.reduce((a,b)=>a+b,0)/tvals.length).toFixed(1);
+
+    const skBars=allSkills.slice(0,5).map(sk=>{
+      const a=skillAvg(s.id,sk); const col=scoreColor(a); const pct2=a>=0?a/3*100:0;
+      return `<div class="sk-bar-row">
+        <div class="sk-bar-label" style="font-size:11px">${sk}</div>
+        <div class="sk-bar-bg"><div class="sk-bar-fill" style="width:${pct2}%;background:${col}"></div></div>
+        <div class="sk-bar-val" style="color:${col};font-size:11.5px">${a>=0?a.toFixed(1):'–'}</div>
+      </div>`;
+    }).join('');
+
+    html+=`<div class="ov-card">
+      <div class="ov-card-head">
+        <div class="ov-name" style="font-size:13px">
+          <div style="width:30px;height:30px;border-radius:8px;background:${s.color};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:white">${initials(s.name)}</div>
+          ${s.name}
+        </div>
+        <div style="text-align:right">
+          <div style="font-family:'DM Serif Display',serif;font-size:24px;color:${g.col}">${oa>=0?oa.toFixed(1):'–'}</div>
+          <div style="font-size:10px;color:${g.col};font-weight:700">${g.label}</div>
+          <div style="font-size:10.5px;color:var(--muted)">Test: ${testAvgHtml}/10</div>
+        </div>
+      </div>
+      <div class="ov-card-body">${skBars}</div>
+    </div>`;
+  });
+
+  html+=`</div>`;
+  document.getElementById('overview-content').innerHTML=html;
+}
+
+// ─────────────────────────────────────────────────
+//  STUDENTS MANAGEMENT
+// ─────────────────────────────────────────────────
+const COLORS=['#2563eb','#16a34a','#dc2626','#7c3aed','#d97706','#ec4899','#0d9488','#ea580c','#64748b','#8b5cf6','#0ea5e9','#10b981'];
+function renderStudents(){
+  let html=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+    <div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--navy)">👨‍🎓 Quản lý danh sách học sinh</div>
+    <button class="btn btn-blue" onclick="addStudent()">+ Thêm học sinh</button>
+  </div>
+  <div class="stu-grid-edit">
+    ${STUDENTS.map(s=>buildStuCard(s)).join('')}
+    <div class="add-stu-card" onclick="addStudent()">
+      <div style="font-size:30px">+</div>
+      <div style="font-size:13px;font-weight:600">Thêm học sinh</div>
+    </div>
+  </div>`;
+  document.getElementById('students-content').innerHTML=html;
+}
+
+function buildStuCard(s){
+  const photoHtml = s.photo
+    ? `<img src="${s.photo}" alt="">`
+    : `<div class="stu-photo-placeholder" style="background:${s.color};width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:50%">${initials(s.name)}</div>`;
+  return `<div class="stu-edit-card" id="stuc_${s.id}">
+    <button class="stu-del" onclick="deleteStudent(${s.id})" title="Xoá">✕</button>
+    <div class="stu-photo-wrap" onclick="uploadPhoto(${s.id})" title="Click để tải ảnh">
+      ${photoHtml}
+      <div class="stu-photo-overlay">📷</div>
+    </div>
+    <input class="stu-field" value="${s.name}" placeholder="Họ và tên"
+      onchange="updateStudent(${s.id},'name',this.value)">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+      ${COLORS.map(c=>`<div onclick="updateStudent(${s.id},'color','${c}')" style="width:18px;height:18px;border-radius:50%;background:${c};cursor:pointer;border:2px solid ${c===s.color?'var(--ink)':'transparent'};transition:border .12s"></div>`).join('')}
+    </div>
+    <input type="file" id="photo_inp_${s.id}" accept="image/*" style="display:none" onchange="onPhotoFile(${s.id},this)">
+  </div>`;
+}
+
+function uploadPhoto(sId){ document.getElementById(`photo_inp_${sId}`)?.click(); }
+function onPhotoFile(sId,inp){
+  const file=inp.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const idx=STUDENTS.findIndex(s=>s.id===sId);
+    if(idx>=0){STUDENTS[idx].photo=e.target.result; renderStudents(); renderStudentSel(); saveAll();}
+  };
+  reader.readAsDataURL(file);
+}
+function updateStudent(id,key,val){
+  const idx=STUDENTS.findIndex(s=>s.id===id);
+  if(idx>=0){STUDENTS[idx][key]=val; if(key==='color') renderStudents(); renderStudentSel();}
+}
+function deleteStudent(id){
+  if(!confirm('Xoá học sinh này? Dữ liệu đánh giá sẽ không mất.')) return;
+  STUDENTS=STUDENTS.filter(s=>s.id!==id); renderStudents(); renderStudentSel();
+}
+function addStudent(){
+  const id=Date.now();
+  STUDENTS.push({id,name:'Học sinh mới',color:COLORS[STUDENTS.length%COLORS.length],photo:null});
+  renderStudents(); renderStudentSel();
+}
+
+// ─────────────────────────────────────────────────
+//  REPORT
+// ─────────────────────────────────────────────────
+function renderReport(){
+  const html=`<div class="rpt-outer">
+    <div class="rpt-ctrl">
+      <div class="fg">
+        <label>Học sinh</label>
+        <select id="r-stu" onchange="activeReportStu=parseInt(this.value);renderReportDoc()">
+          ${STUDENTS.map(s=>`<option value="${s.id}" ${s.id===activeReportStu?'selected':''}>${s.name}</option>`).join('')}
+        </select>
+      </div>
+      <div class="fg">
+        <label>Phạm vi báo cáo</label>
+        <select id="r-scope" onchange="activeReportScope=this.value;renderReportDoc()">
+          <option value="overview">📊 Tổng kết toàn khoá</option>
+          ${UNITS.map(u=>`<option value="unit_${u.id}">📖 Unit ${u.id}: ${u.name}</option>
+            ${u.lessons.map(l=>`<option value="lesson_${u.id}_${l.n}">  └ Lesson ${l.n} (${u.name})</option>`).join('')}`).join('')}
+        </select>
+      </div>
+      <div class="fg">
+        <label>Kỳ học</label>
+        <input id="r-sem" value="Học kỳ 1 – 2024-2025" style="width:200px" oninput="renderReportDoc()">
+      </div>
+      <div class="fg">
+        <label>Giáo viên</label>
+        <input id="r-teacher" value="Ms. Nguyễn Thị Lan" style="width:160px" oninput="renderReportDoc()">
+      </div>
+      <div class="fg">
+        <label>Trung tâm</label>
+        <input id="r-center" value="Trung tâm Tiếng Anh" style="width:180px" oninput="renderReportDoc()">
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:flex-end">
+        <button class="btn btn-amber btn-sm" onclick="genAIComment()">✨ AI Nhận xét</button>
+        <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ In PDF</button>
+        <button class="btn btn-blue btn-sm" onclick="downloadReportHTML()">📥 Tải HTML</button>
+      </div>
+    </div>
+    <div id="rpt-doc-wrap"></div>
+  </div>`;
+  document.getElementById('report-content').innerHTML=html;
+  renderReportDoc();
+}
+
+function renderReportDoc(){
+  const sId    = parseInt(document.getElementById('r-stu')?.value||activeReportStu);
+  const scope  = document.getElementById('r-scope')?.value||activeReportScope;
+  const sem    = document.getElementById('r-sem')?.value||'';
+  const teacher= document.getElementById('r-teacher')?.value||'';
+  const center = document.getElementById('r-center')?.value||'';
+  const st     = STUDENTS.find(s=>s.id===sId);
+  if(!st) return;
+
+  activeReportStu=sId; activeReportScope=scope;
+
+  // Determine content based on scope
+  let mainScore=-1, mainLabel='', mainDenom='3.0';
+  let bodyHTML='';
+
+  if(scope==='overview'){
+    mainScore=overallAvg(sId);
+    const g=scoreGrade(mainScore);
+    mainLabel=g.label;
+    bodyHTML=buildOverviewBody(sId,sem,teacher);
+  } else if(scope.startsWith('unit_')){
+    const uId=parseInt(scope.split('_')[1]);
+    mainScore=unitAvg(uId,sId);
+    const g=scoreGrade(mainScore);
+    mainLabel=g.label;
+    bodyHTML=buildUnitBody(uId,sId);
+  } else if(scope.startsWith('lesson_')){
+    const parts=scope.split('_');
+    const uId=parseInt(parts[1]), lN=parseInt(parts[2]);
+    mainScore=lessonAvg(uId,lN,sId);
+    const g=scoreGrade(mainScore);
+    mainLabel=g.label;
+    bodyHTML=buildLessonBody(uId,lN,sId);
+  }
+
+  const g=scoreGrade(mainScore);
+  const scopeLabel = scope==='overview'?'Tổng kết toàn khoá':
+    scope.startsWith('unit_')? `Unit ${scope.split('_')[1]} Report` :
+    `Lesson Report`;
+
+  // Photo
+  const photoTag = st.photo
+    ? `<img src="${st.photo}" alt="">`
+    : `<div class="rpt-photo-init" style="background:${st.color};width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:10px">${initials(st.name)}</div>`;
+
+  const savedCmt=getCmt(sId,scope)||(mainScore>=0?autoGenComment(sId,scope):'');
+
+  const doc=`<div class="rpt-doc" id="printable-rpt">
+    <div class="rpt-header-band">
+      <div class="rpt-header-accent"></div>
+      <div class="rpt-header-content">
+        <div class="rpt-photo-wrap">${photoTag}</div>
+        <div class="rpt-header-info">
+          <div class="rpt-doc-title">Student Progress Report · ${scopeLabel}</div>
+          <div class="rpt-stu-name">${st.name}</div>
+          <div class="rpt-meta-row">📚 Kids Box New Generation 1 &nbsp;·&nbsp; ${sem}</div>
+          <div class="rpt-meta-row">🏫 ${center} &nbsp;·&nbsp; 👩‍🏫 ${teacher}</div>
+          <div class="rpt-meta-row" style="margin-top:6px;font-size:10.5px">
+            ${[3,2,1,0].map(v=>`<span style="background:rgba(255,255,255,.12);border-radius:12px;padding:2px 8px;margin-right:4px;font-weight:600">${v} = ${SCORE_LABELS[v]}</span>`).join('')}
+          </div>
+        </div>
+        <div class="rpt-scores-right">
+          <div class="rpt-main-score" style="color:${mainScore>=0?g.col:'rgba(255,255,255,.4)'}">${mainScore>=0?mainScore.toFixed(1):'–'}<span class="rpt-score-denom">/3.0</span></div>
+          <div class="rpt-score-label">Overall Score</div>
+          <div class="rpt-grade-badge" style="background:${g.bg};color:${g.col}">${mainScore>=0?mainLabel:'No data'}</div>
+        </div>
+      </div>
+    </div>
+    ${bodyHTML}
+    <div class="rpt-section">
+      <div class="rpt-sec-title">Teacher's Comment</div>
+      <div class="rpt-comment" contenteditable="true" id="rpt-cmt-area"
+        onblur="setCmt(${sId},'${scope}',this.innerText);saveAll()"
+        style="white-space:pre-line">${savedCmt}</div>
+      <div class="rpt-comment-hint">✏️ Click để chỉnh sửa nhận xét trực tiếp. Nhận xét được lưu tự động.</div>
+    </div>
+    <div class="rpt-footer">
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--ink)">${center}</div>
+        <div style="font-size:11px;color:var(--muted)">Date: ${new Date().toLocaleDateString('vi-VN')}</div>
+      </div>
+      <div class="rpt-footer-center">
+        <div style="font-size:11px;color:var(--muted2)">Kids Box New Generation 1 · Cambridge English</div>
+        <div style="font-size:10px;color:var(--muted2)">Confidential – For student and parent use only</div>
+      </div>
+      <div style="display:flex;gap:32px">
+        <div class="rpt-sign"><div class="rpt-sign-line"></div><div class="rpt-sign-label">Giáo viên</div><div class="rpt-sign-name">${teacher}</div></div>
+        <div class="rpt-sign"><div class="rpt-sign-line"></div><div class="rpt-sign-label">Phụ huynh xác nhận</div></div>
+      </div>
+    </div>
+  </div>`;
+
+  document.getElementById('rpt-doc-wrap').innerHTML=doc;
+}
+
+function buildOverviewBody(sId){
+  const allSkills=[...new Set(UNITS.flatMap(u=>u.lessons.flatMap(l=>l.objectives.map(o=>o.skill))))];
+
+  // Skill bars
+  const skBars=allSkills.map(sk=>{
+    const a=skillAvg(sId,sk); const col=scoreColor(a); const pct=a>=0?a/3*100:0;
+    return `<div class="rpt-sk-row">
+      <div class="rpt-sk-name"><span class="sk-tag" style="background:${SK_COLORS[sk]?.bg||'#f1f5f9'};color:${SK_COLORS[sk]?.tc||'#475569'};font-size:10px">${sk}</span></div>
+      <div class="rpt-sk-bar-bg"><div class="rpt-sk-bar" style="width:${pct}%;background:${col}"></div></div>
+      <div class="rpt-sk-val" style="color:${col}">${a>=0?a.toFixed(1):'–'}</div>
+    </div>`;
+  }).join('');
+
+  // Unit table
+  const unitRows=UNITS.map(u=>{
+    const a=unitAvg(u.id,sId); const g=scoreGrade(a);
+    const lsBadges=u.lessons.map(l=>{
+      const la=lessonAvg(u.id,l.n,sId); const lg=scoreGrade(la);
+      return `<span class="rpt-level-dot" style="background:${lg.col};color:white;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:800">${la>=0?la.toFixed(1):'–'}</span>`;
+    }).join(' ');
+    return `<tr>
+      <td style="font-size:13px">${u.emoji} Unit ${u.id}: ${u.name}</td>
+      <td style="text-align:center">${lsBadges}</td>
+      <td style="text-align:center;font-size:14px;font-weight:900;color:${g.col};background:${g.bg}">${a>=0?a.toFixed(1):'–'}</td>
+      <td style="text-align:center"><span class="grade-chip" style="background:${g.bg};color:${g.col};font-size:11px">${g.label}</span></td>
+    </tr>`;
+  }).join('');
+
+  // Tests
+  const testItems=TESTS.map(t=>{
+    const d=getTD(t.id,sId); const g=scGradeFromNum(d.score);
+    return `<div class="rpt-test-item" style="border-color:${g.col}30">
+      <div class="rpt-test-name">${t.name}</div>
+      <div class="rpt-test-units" style="color:var(--muted2)">${t.label}</div>
+      <div class="rpt-test-score" style="color:${g.col}">${d.score||'–'}</div>
+      <div class="rpt-test-grade" style="color:${g.col}">${g.label}</div>
+    </div>`;
+  }).join('');
+
+  return `
+    <div class="rpt-section">
+      <div class="rpt-sec-title">Skill Summary</div>
+      <div class="rpt-skill-grid">${skBars}</div>
+    </div>
+    <div class="rpt-section">
+      <div class="rpt-sec-title">Unit Progress</div>
+      <table class="rpt-obj-table">
+        <thead><tr><th>Unit</th><th>Lessons (L1 / L2 / L3)</th><th style="width:70px">TB Unit</th><th style="width:90px">Đánh giá</th></tr></thead>
+        <tbody>${unitRows}</tbody>
+      </table>
+    </div>
+    <div class="rpt-section">
+      <div class="rpt-sec-title">Test Results</div>
+      <div class="rpt-test-grid">${testItems}</div>
+    </div>`;
+}
+
+function buildUnitBody(uId,sId){
+  const unit=UNITS.find(u=>u.id===uId);
+  if(!unit) return '';
+
+  const lessonTables=unit.lessons.map(l=>{
+    const lA=lessonAvg(uId,l.n,sId); const lg=scoreGrade(lA);
+    const rows=l.objectives.map((obj,i)=>{
+      const v=getS(uId,l.n,sId,i); const col=v>=0?SCORE_COLORS[v]:'#94a3b8'; const bg=v>=0?SCORE_BG[v]:'white';
+      const skC=SK_COLORS[obj.skill]||{bg:'#f1f5f9',tc:'#475569'};
+      return `<tr>
+        <td><span class="sk-tag" style="background:${skC.bg};color:${skC.tc};font-size:10px">${obj.skill}</span></td>
+        <td style="font-size:12px">${obj.target}</td>
+        <td style="text-align:center;background:${bg}"><span class="rpt-level-dot" style="background:${col};color:white;border-radius:4px;padding:1px 8px;font-size:12px;font-weight:800">${v>=0?v:'–'}</span></td>
+        <td style="text-align:center;background:${bg}"><span class="grade-chip" style="background:${bg};color:${col};font-size:10.5px">${v>=0?SCORE_LABELS[v]:'–'}</span></td>
+      </tr>`;
+    }).join('');
+    return `<div style="margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <span style="font-size:13px;font-weight:700;color:var(--navy)">Lesson ${l.n} <span style="font-size:11px;color:var(--muted)">(${l.page})</span></span>
+        <span class="grade-chip" style="background:${lg.bg};color:${lg.col}">${lA>=0?lA.toFixed(1)+' – ':''} ${lg.label}</span>
+      </div>
+      <table class="rpt-obj-table">
+        <thead><tr><th>Kỹ năng</th><th>Mục tiêu</th><th style="width:60px">Mức</th><th style="width:80px">Đánh giá</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+  }).join('');
+
+  return `<div class="rpt-section">
+    <div class="rpt-sec-title">Đánh giá chi tiết theo mục tiêu — ${unit.emoji} Unit ${unit.id}: ${unit.name}</div>
+    ${lessonTables}
+  </div>`;
+}
+
+function buildLessonBody(uId,lN,sId){
+  const unit=UNITS.find(u=>u.id===uId);
+  const lesson=unit?.lessons.find(l=>l.n===lN);
+  if(!lesson) return '';
+  const typeInfo={B:'📝 Vocabulary & Intro',E:'💬 Language Extension',S:'📖 Story & Phonics'}[lesson.type]||lesson.type;
+
+  const rows=lesson.objectives.map((obj,i)=>{
+    const v=getS(uId,lN,sId,i); const col=v>=0?SCORE_COLORS[v]:'#94a3b8'; const bg=v>=0?SCORE_BG[v]:'white';
+    const pct=v>=0?((v/3)*100).toFixed(0):0;
+    const skC=SK_COLORS[obj.skill]||{bg:'#f1f5f9',tc:'#475569'};
+    return `<tr>
+      <td><span class="sk-tag" style="background:${skC.bg};color:${skC.tc}">${obj.skill}</span></td>
+      <td style="font-size:12.5px">${obj.target}</td>
+      <td style="text-align:center">${[0,1,2,3].map(lv=>`<div class="rpt-level-dot" style="background:${v===lv?SCORE_COLORS[lv]:'#e2e8f0'};color:${v===lv?'white':'#94a3b8'};display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;width:20px;height:20px;border-radius:4px">${lv}</div>`).join('')}</td>
+      <td class="avg-cell" style="background:${bg}">
+        <span style="font-size:15px;font-weight:900;color:${col}">${v>=0?v:'–'}</span>
+        <div class="pct-bar-wrap" style="width:68px"><div class="pct-bar" style="width:${pct}%;background:${col}"></div></div>
+      </td>
+      <td style="text-align:center;background:${bg}"><span class="grade-chip" style="background:${bg};color:${col};font-size:10.5px">${v>=0?SCORE_LABELS[v]:'–'}</span></td>
+    </tr>`;
+  }).join('');
+
+  // Diff
+  const diffHtml=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+    <div style="background:#f0fdf4;border-radius:8px;padding:12px;border:1px solid #bbf7d0">
+      <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:#15803d;margin-bottom:6px">🚀 HS Nhanh</div>
+      ${lesson.diff_fast.map(d=>`<div style="font-size:12px;color:#14532d;margin-bottom:3px">› ${d}</div>`).join('')}
+    </div>
+    <div style="background:#fffbeb;border-radius:8px;padding:12px;border:1px solid #fde68a">
+      <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:#b45309;margin-bottom:6px">🐢 HS Chậm</div>
+      ${lesson.diff_slow.map(d=>`<div style="font-size:12px;color:#78350f;margin-bottom:3px">› ${d}</div>`).join('')}
+    </div>
+  </div>`;
+
+  const lA=lessonAvg(uId,lN,sId); const lg=scoreGrade(lA);
+
+  return `<div class="rpt-section">
+    <div class="rpt-sec-title">Lesson ${lN} — ${typeInfo}</div>
+    <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;font-size:12px">
+      <span style="color:var(--muted)">📄 ${lesson.page}</span>
+      ${lesson.hw?`<span style="color:var(--amber)">📓 ${lesson.hw}</span>`:''}
+      <span style="font-weight:700;color:${lg.col}">TB: ${lA>=0?lA.toFixed(1):'–'} · ${lg.label}</span>
+    </div>
+    <table class="rpt-obj-table">
+      <thead><tr><th>Kỹ năng</th><th>Mục tiêu cụ thể</th><th>Thang</th><th>Mức đạt</th><th>Đánh giá</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    ${diffHtml}
+  </div>`;
+}
+
+// ── AI comment generator ──
+function autoGenComment(sId,scope){
+  const st=STUDENTS.find(s=>s.id===sId);
+  const first=st.name.split(' ').slice(-1)[0];
+  let avg=-1, skDetail='';
+
+  if(scope==='overview'){
+    avg=overallAvg(sId);
+    const allSkills=[...new Set(UNITS.flatMap(u=>u.lessons.flatMap(l=>l.objectives.map(o=>o.skill))))];
+    const skData=allSkills.map(sk=>({sk,a:skillAvg(sId,sk)})).filter(x=>x.a>=0);
+    const strong=skData.filter(x=>x.a>=2.5).map(x=>x.sk);
+    const weak=skData.filter(x=>x.a<1.5).map(x=>x.sk);
+    if(strong.length) skDetail+=`Điểm mạnh nổi bật: ${strong.join(', ')}. `;
+    if(weak.length) skDetail+=`Cần cải thiện thêm: ${weak.join(', ')}. `;
+  } else if(scope.startsWith('unit_')){
+    const uId=parseInt(scope.split('_')[1]);
+    avg=unitAvg(uId,sId);
+    const unit=UNITS.find(u=>u.id===uId);
+    skDetail=`Trong Unit ${uId} (${unit?.name}), `;
+  } else if(scope.startsWith('lesson_')){
+    const [,uId,lN]=scope.split('_').map(Number);
+    avg=lessonAvg(uId,lN,sId);
+    const unit=UNITS.find(u=>u.id===uId);
+    const lesson=unit?.lessons.find(l=>l.n===lN);
+    const low=lesson?.objectives.filter((_,i)=>{const v=getS(uId,lN,sId,i);return v>=0&&v<=1;});
+    if(low?.length) skDetail=`Cần luyện thêm: ${[...new Set(low.map(o=>o.skill))].join(', ')}. `;
+  }
+
+  let line1='',line2='',line3='';
+  if(avg<0) return 'Chưa có dữ liệu đánh giá. Vui lòng cập nhật điểm cho học sinh này.';
+  if(avg>=2.7) line1=`${st.name} đã thể hiện xuất sắc, nắm vững tất cả mục tiêu bài học một cách tự tin và chính xác.`;
+  else if(avg>=2.0) line1=`${st.name} có kết quả tốt, hiểu và vận dụng được hầu hết nội dung bài học.`;
+  else if(avg>=1.0) line1=`${st.name} đã hoàn thành các mục tiêu cơ bản của bài học với sự hỗ trợ phù hợp.`;
+  else line1=`${st.name} đang trong giai đoạn làm quen và cần thêm thời gian để nắm vững nội dung bài học.`;
+
+  line2=skDetail;
+  if(avg>=2.5) line3=`Phụ huynh hãy tiếp tục khuyến khích ${first} đọc sách và xem phim tiếng Anh để duy trì đà tiến bộ.`;
+  else if(avg>=1.5) line3=`Phụ huynh nên khuyến khích ${first} ôn luyện từ vựng 10–15 phút mỗi ngày và thực hành nói tiếng Anh ở nhà.`;
+  else line3=`Phụ huynh vui lòng phối hợp với giáo viên để có kế hoạch ôn luyện thêm cho ${first} tại nhà.`;
+
+  return [line1,line2,line3].filter(Boolean).join('\n\n');
+}
+function genAIComment(){
+  const sId=parseInt(document.getElementById('r-stu')?.value||activeReportStu);
+  const scope=document.getElementById('r-scope')?.value||activeReportScope;
+  const cmt=autoGenComment(sId,scope);
+  setCmt(sId,scope,cmt);
+  const el=document.getElementById('rpt-cmt-area');
+  if(el) el.innerText=cmt;
+  toast('✨ Đã tạo nhận xét!');
+}
+
+function downloadReportHTML(){
+  const sId=parseInt(document.getElementById('r-stu')?.value||activeReportStu);
+  const st=STUDENTS.find(s=>s.id===sId);
+  const content=document.getElementById('rpt-doc-wrap')?.innerHTML||'';
+  const html=`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:#f5f6fa;padding:24px;color:#1a1f36;font-size:13.5px;}
+:root{--line:#e4e7f0;--line2:#f0f2f8;--bg:#f5f6fa;--navy:#1e3a5f;--muted:#6b7694;--muted2:#9ba3bf;}
+.rpt-doc{background:white;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 8px 40px rgba(0,0,0,.1);overflow:hidden;max-width:860px;margin:0 auto;}
+.rpt-header-band{background:var(--navy);display:flex;min-height:120px;}
+.rpt-header-accent{width:8px;background:linear-gradient(180deg,#60a5fa,#818cf8,#a78bfa);flex-shrink:0;}
+.rpt-header-content{flex:1;padding:22px 28px;display:flex;gap:20px;align-items:flex-start;}
+.rpt-photo-wrap{width:80px;height:80px;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.25);flex-shrink:0;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;}
+.rpt-photo-wrap img,.rpt-photo-init{width:100%;height:100%;object-fit:cover;}
+.rpt-photo-init{font-size:26px;font-weight:800;color:white;display:flex;align-items:center;justify-content:center;}
+.rpt-header-info{flex:1;}
+.rpt-doc-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:3px;}
+.rpt-stu-name{font-family:'DM Serif Display',serif;font-size:26px;color:white;line-height:1.1;margin-bottom:6px;}
+.rpt-meta-row{font-size:11.5px;color:rgba(255,255,255,.65);margin-bottom:2px;}
+.rpt-scores-right{text-align:right;flex-shrink:0;}
+.rpt-main-score{font-family:'DM Serif Display',serif;font-size:52px;line-height:1;}
+.rpt-score-denom{font-size:16px;}
+.rpt-score-label{font-size:10.5px;color:rgba(255,255,255,.55);letter-spacing:.5px;text-transform:uppercase;margin-top:2px;}
+.rpt-grade-badge{display:inline-block;margin-top:5px;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:700;}
+.rpt-section{padding:18px 28px;border-bottom:1px solid var(--line2);}
+.rpt-sec-title{font-family:'DM Serif Display',serif;font-size:13px;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:8px;padding-bottom:7px;border-bottom:1.5px solid var(--line);}
+.rpt-sec-title::before{content:"";width:3px;height:14px;border-radius:2px;background:#2563eb;display:inline-block;}
+.rpt-skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px;}
+.rpt-sk-row{display:flex;align-items:center;gap:10px;}
+.rpt-sk-name{font-size:12px;font-weight:600;width:90px;flex-shrink:0;}
+.rpt-sk-bar-bg{flex:1;background:var(--line2);border-radius:20px;height:8px;}
+.rpt-sk-bar{height:8px;border-radius:20px;}
+.rpt-sk-val{font-size:13px;font-weight:800;min-width:30px;text-align:right;}
+.rpt-obj-table{width:100%;border-collapse:collapse;font-size:12px;}
+.rpt-obj-table th{background:#f8f9fc;padding:7px 10px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);border:1px solid var(--line);}
+.rpt-obj-table td{padding:6px 10px;border:1px solid var(--line);vertical-align:middle;}
+.rpt-test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.rpt-test-item{border:1.5px solid var(--line);border-radius:8px;padding:12px;text-align:center;}
+.rpt-test-name{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.rpt-test-units{font-size:10.5px;color:var(--muted2);margin-bottom:8px;}
+.rpt-test-score{font-family:'DM Serif Display',serif;font-size:28px;}
+.rpt-comment{background:#fafbff;border-radius:8px;padding:14px 16px;font-size:13px;line-height:1.85;border-left:3px solid #2563eb;min-height:70px;white-space:pre-line;}
+.rpt-footer{background:#f8f9fc;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);}
+.rpt-sign{text-align:center;}
+.rpt-sign-line{border-top:1px solid #1a1f36;width:130px;margin:30px auto 5px;}
+.rpt-sign-label{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+.sk-tag{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;}
+.grade-chip{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;display:inline-block;}
+.rpt-level-dot{display:inline-flex;align-items:center;justify-content:center;border-radius:4px;font-weight:800;}
+.pct-bar-wrap{background:var(--line);border-radius:20px;height:6px;margin-top:3px;}
+.pct-bar{height:6px;border-radius:20px;}
+.avg-cell{text-align:center;vertical-align:middle;}
+</style></head><body>${content}</body></html>`;
+  const blob=new Blob([html],{type:'text/html'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`Report_${st.name.replace(/\s+/g,'_')}_${activeReportScope}.html`;
+  a.click(); toast('📥 Đã tải!');
+}
+
+// ── Student Selector ──
+function renderStudentSel(){
+  const sel=document.getElementById('global-stu');
+  if(!sel) return;
+  sel.innerHTML=STUDENTS.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+}
+function onGlobalStu(){
+  activeReportStu=parseInt(document.getElementById('global-stu').value);
+  if(activeTab==='report') renderReportDoc();
+}
+
+// ── Modal ──
+function closeModal(){ document.getElementById('modal-backdrop').classList.remove('open'); }
+
+// ── Toast ──
+function toast(msg,dur=2400){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),dur);
+}
+
+// ── INIT ──
+window._activeLessonStu=null;
+loadData();
+renderStudentSel();
+renderSidebar();
+renderLesson();
+</script>
+</body>
+</html>
